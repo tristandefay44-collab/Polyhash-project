@@ -1,6 +1,6 @@
 class Board:
     layers: list[list[tuple[int, int]]]
-    start: tuple[int, int]
+    start: tuple[int, int, int]
     targets: list[tuple[int, int]]
 
     def __init__(
@@ -14,20 +14,24 @@ class Board:
         self.targets = targets
 
     def print_board(self):
+        # printing wind directions
         for layer in self.layers:
             for row in layer:
                 print(row)
             print()
 
+        # printing targets and start
         for i_row, row in enumerate(self.layers[0]):
             text = ""
             for i_col in range(len(row)):
-                if self.start == (i_row, i_col):
-                    text += "[S] "
+                if self.start == (i_row, i_col, 0) and (i_row, i_col) in self.targets:
+                    text += "[ST] "
+                elif self.start == (i_row, i_col, 0):
+                    text += "[S ] "
                 elif (i_row, i_col) in self.targets:
-                    text += "[T] "
+                    text += "[ T] "
                 else:
-                    text += "[ ] "
+                    text += "[  ] "
             print(text)
 
 
