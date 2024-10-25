@@ -14,7 +14,7 @@ def parse_input_file(file: str):
     n_targets, ballon_radius, n_ballons, turn_count = map(int, lines[1].split(" "))
 
     # get position of start and targets
-    start = tuple(map(int, lines[2].split(" ")))
+    start = tuple(map(int, lines[2].split(" ") + ["0"]))
     targets = []
     for i in range(n_targets):
         targets.append(tuple(map(int, lines[3 + i].split(" "))))

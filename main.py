@@ -1,6 +1,6 @@
 import argparse
 
-from src.parser import parse_input_file
+from src.parser_ import parse_input_file
 
 
 def start():
