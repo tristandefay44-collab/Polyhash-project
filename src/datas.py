@@ -1,6 +1,6 @@
 class Board:
     layers: list[list[tuple[int, int]]]
-    start: tuple[int, int, int]
+    start: tuple[int, int]
     targets: list[tuple[int, int]]
 
     def __init__(
@@ -24,15 +24,23 @@ class Board:
         for i_row, row in enumerate(self.layers[0]):
             text = ""
             for i_col in range(len(row)):
-                if self.start == (i_row, i_col, 0) and (i_row, i_col) in self.targets:
+                if self.start == (i_row, i_col) and (i_row, i_col) in self.targets:
                     text += "[ST] "
-                elif self.start == (i_row, i_col, 0):
+                elif self.start == (i_row, i_col):
                     text += "[S ] "
                 elif (i_row, i_col) in self.targets:
                     text += "[ T] "
                 else:
                     text += "[  ] "
             print(text)
+
+    def coordinates_on_board(self, x: int, z: int):
+        return (
+            x >= 0 and x < len(self.layers[0]) and z >= 0 and z < len(self.layers[0][0])
+        )
+
+    def wind_for_coords(self, layer: int, x: int, z: int) -> tuple[int, int]:
+        return self.layers[layer][x][z]
 
 
 class Game:
@@ -56,3 +64,6 @@ class Game:
         self.n_ballons = n_ballons
 
         self.board = Board(layers, start, targets)
+
+    def a_in_range_b(self, xa: int, za: int, xb: int, zb: int):
+        return (xa - xb) ** 2 + (za - zb) ** 2 <= (self.ballon_radius) ** 2
