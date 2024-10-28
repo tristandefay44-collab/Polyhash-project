@@ -1,0 +1,18 @@
+stratégie bête 1:
+
+on prend les coordonées du ballon et celles de la cible avec le poids le plus fort
+on pars du ballon, on regarde les déplacements possible avec les couches de vents voisines.
+Si le déplacement nous rapproche de la cible on le fait,
+si il y a deux chemins qui rapproche, on fait le meme test avec les positions d'après.
+Si aucun des chemins ne raproche de la cible, on change de cible avec celle de poids juste inférieur.
+
+stratégie bête 2:
+
+On prends les coordonées du ballon et celles de la cible avec le poids le plus fort 
+on pars de la cible et on regarde les déplacements du ballon possible à toutes altitudes qui menerait à cette case. Puis on refais le test avec les cases qui menerait à ces cases.
+
+
+stratégie moyenne 1:
+on refais à peu près la meme stratégie mais au lieu de mettre le ballon et les cibles, on met deux cases avec un point non nul proche. 
+on regarde si elles sont joignables, si oui on sauvegarde ce chemin. 
+On essaye de faire ca avec tout les cases de poids non nul ce qui sauvegarderait une sorte de graph.
