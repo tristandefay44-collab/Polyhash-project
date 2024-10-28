@@ -1,3 +1,11 @@
+On en a parlé à l'oral mais il faut l'écrire pour que les professeurs puissent le lire.
+Donc une des façons d'arriver au meilleur résultat serait d'assigner à chaque cases un poids,
+c'est à dire une importance. Cette importance serait calcule en fonction de combien de cible
+on couvrirait si on était sur cette case.
+Pour cela, pour chaque cible, on prend les cases d'où le ballon pourrait la couvrir et on ajoute 1
+au poids (les cases ont un poids de base de 0).
+
+
 stratégie bête 1:
 
 on prend les coordonées du ballon et celles de la cible avec le poids le plus fort
