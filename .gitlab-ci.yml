@@ -19,7 +19,7 @@ before_script:
 
 test:
   script:
-    - pytest src
+    - pytest
 
 try-a-example:
   script:
