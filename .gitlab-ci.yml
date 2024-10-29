@@ -26,4 +26,3 @@ try-a-example:
   script:
     - python main.py inputs/a_example.in outputs/a_example.out
     - python launch_validator.py inputs/a_example.in outputs/a_example.out --export
-    - echo "{\"embeds\"\: [{\"description\"\: \"```\n$(cat outputs/a_example.out)```\nStats:\n$(cat outputs/stats/run)\", \"title\"\: \"Test results for a_example\"}]}" | curl --json @- 'https://discord.com/api/webhooks/1298558630114623559/LEp_PaVr5cgOSk_mLnqD-JCbCD1-zO9GWsTL1OIAu6jaLKZzthpju1z4I03KGKuDpUp4'
