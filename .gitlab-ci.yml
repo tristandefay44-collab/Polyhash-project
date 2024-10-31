@@ -19,7 +19,7 @@ before_script:
 
 test:
   script:
-    - pytest
+    - python -m pytest
 
 try-a-example:
   script:
