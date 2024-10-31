@@ -66,4 +66,17 @@ class Game:
         self.board = Board(layers, start, targets)
 
     def a_in_range_b(self, xa: int, za: int, xb: int, zb: int):
-        return (xa - xb) ** 2 + (za - zb) ** 2 <= (self.ballon_radius) ** 2
+        distance_normal = (xa - xb) ** 2 + (za - zb) ** 2
+        if za > zb:
+            distance_east_west = (xa - xb) ** 2 + (
+                za - len(self.board.layers[0][0]) - zb
+            ) ** 2
+        else:
+            distance_east_west = (xa - xb) ** 2 + (
+                zb - len(self.board.layers[0][0]) - za
+            ) ** 2
+
+        return (
+            distance_normal <= self.ballon_radius**2
+            or distance_east_west <= self.ballon_radius**2
+        )

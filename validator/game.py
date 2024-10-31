@@ -58,6 +58,8 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
                 for ballon in ballons.values()
             ):
                 points += 1
+                if show_grid:
+                    print(f"{target} is being provided internet access")
         if show_grid:
             print(f"Score: {points}")
         if step_by_step:
