@@ -13,6 +13,18 @@ class Board:
         self.start = start
         self.targets = targets
 
+    @property
+    def n_layers(self):
+        return len(self.layers)
+
+    @property
+    def height(self):
+        return len(self.layers[0])
+
+    @property
+    def width(self):
+        return len(self.layers[0][0])
+
     def print_board(self):
         # printing wind directions
         for layer in self.layers:
@@ -68,13 +80,9 @@ class Game:
     def a_in_range_b(self, xa: int, za: int, xb: int, zb: int):
         distance_normal = (xa - xb) ** 2 + (za - zb) ** 2
         if za > zb:
-            distance_east_west = (xa - xb) ** 2 + (
-                za - len(self.board.layers[0][0]) - zb
-            ) ** 2
+            distance_east_west = (xa - xb) ** 2 + (za - self.board.width - zb) ** 2
         else:
-            distance_east_west = (xa - xb) ** 2 + (
-                zb - len(self.board.layers[0][0]) - za
-            ) ** 2
+            distance_east_west = (xa - xb) ** 2 + (zb - self.board.width - za) ** 2
 
         return (
             distance_normal <= self.ballon_radius**2
