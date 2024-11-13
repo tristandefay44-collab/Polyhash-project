@@ -49,3 +49,4 @@ L'équipe
 - Loïc Guéguen -loic.gueguen@etu.univ-nantes.fr
 - Simon Renoux - simon.renoux@etu.univ-nantes.fr ADMIN
 - Zoé Goujon - zoe.goujon@etu.univ-nantes.fr
+- Tristan Defay - tristan.defay@etu.univ-nantes.fr
