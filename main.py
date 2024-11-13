@@ -21,6 +21,7 @@ def start():
     )
     if show_grid:
         game.board.print_board()
+        print(game.weight_list())
 
 
 if __name__ == "__main__":

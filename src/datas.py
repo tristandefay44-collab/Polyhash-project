@@ -98,9 +98,21 @@ class Game:
     
     def weight_board(self):
         total_grid=[]
-        for z in self.board.width:
+        for x in range(self.board.height):
             line=[]
-            for x in self.board.height:
+            for z in range(self.board.width):
                 line.append(self.weight(x,z))
             total_grid.append(line)
         return total_grid
+    
+    def weight_list(self):
+        total_grid = self.weight_board()
+        target_by_weight={}
+        for i_x, x in enumerate(total_grid):
+            for i_z, z in enumerate(x):
+                if z!=0:
+                    if target_by_weight.get(z) is not None:
+                        target_by_weight[z].append((i_x,i_z))
+                    else:
+                        target_by_weight[z]=[(i_x,i_z)]
+        return target_by_weight
