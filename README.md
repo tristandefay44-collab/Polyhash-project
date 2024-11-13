@@ -1,4 +1,10 @@
-# Polyhash 2024
+Projet Poly#
+============
+
+TODO: decrire le projet
+
+Fonctionnement du projet
+========================
 
 How to install the project on your own machine:
 
@@ -33,4 +39,12 @@ with this command you'll get the help for how the file is supposed to be called
 
 same is available for `launch_validator.py`
 
+Note on coordinates
 ![coords](./docs/coords.png)
+
+
+L'équipe
+========
+
+- Simon Renoux - simon@etu.univ-nantes.fr
+- etc...
