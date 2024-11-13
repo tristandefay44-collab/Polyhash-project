@@ -47,4 +47,5 @@ L'équipe
 ========
 
 - Simon Renoux - simon@etu.univ-nantes.fr
+- Loïc Guéguen -loic.gueguen@etu.univ-nantes.fr
 - etc...
