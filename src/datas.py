@@ -51,8 +51,8 @@ class Board:
             x >= 0 and x < len(self.layers[0]) and z >= 0 and z < len(self.layers[0][0])
         )
 
-    def wind_for_coords(self, layer: int, x: int, z: int) -> tuple[int, int]:
-        return self.layers[layer][x][z]
+    def wind_for_coords(self, x: int, y: int, z: int) -> tuple[int, int]:
+        return self.layers[y][x][z]
 
 
 class Game:

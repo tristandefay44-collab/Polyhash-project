@@ -37,7 +37,7 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
                 if coords.y < 0 or coords.y >= game.board.n_layers:
                     raise PositionException(f"{ballon} got out of the playground")
                 try:
-                    wind = game.board.wind_for_coords(coords.y, coords.x, coords.z)
+                    wind = game.board.wind_for_coords(coords.x, coords.y, coords.z)
                     coords.x += wind[0]
                     coords.z = (coords.z + wind[1]) % game.board.width
                 except IndexError:
