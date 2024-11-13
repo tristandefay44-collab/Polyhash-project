@@ -88,3 +88,10 @@ class Game:
             distance_normal <= self.ballon_radius**2
             or distance_east_west <= self.ballon_radius**2
         )
+
+    def weight(self, x: int, z: int) -> int:
+        s = 0
+        for target in self.board.targets:
+            if self.a_in_range_b(x, z, target[0], target[1]):
+                s += 1
+        return s
