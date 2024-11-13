@@ -54,6 +54,9 @@ class Board:
     def wind_for_coords(self, x: int, y: int, z: int) -> tuple[int, int]:
         return self.layers[y][x][z]
 
+    def path_from_a_to_b(self, xa: int, ya: int, za: int, xb: int, zb: int):
+        pass
+
 
 class Game:
     n_ballons: int
@@ -95,12 +98,12 @@ class Game:
             if self.a_in_range_b(x, z, target[0], target[1]):
                 s += 1
         return s
-    
+
     def weight_board(self):
-        total_grid=[]
+        total_grid = []
         for z in self.board.width:
-            line=[]
+            line = []
             for x in self.board.height:
-                line.append(self.weight(x,z))
+                line.append(self.weight(x, z))
             total_grid.append(line)
         return total_grid
