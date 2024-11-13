@@ -46,6 +46,6 @@ Note on coordinates
 L'équipe
 ========
 
-- Simon Renoux - simon@etu.univ-nantes.fr
 - Loïc Guéguen -loic.gueguen@etu.univ-nantes.fr
-- etc...
+- Simon Renoux - simon.renoux@etu.univ-nantes.fr ADMIN
+- Zoé Goujon - zoe.goujon@etu.univ-nantes.fr
