@@ -95,3 +95,12 @@ class Game:
             if self.a_in_range_b(x, z, target[0], target[1]):
                 s += 1
         return s
+    
+    def weight_board(self):
+        total_grid=[]
+        for z in self.board.width:
+            line=[]
+            for x in self.board.height:
+                line.append(self.weight(x,z))
+            total_grid.append(line)
+        return total_grid
