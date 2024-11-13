@@ -10,4 +10,4 @@ def sanatize_file(file: str) -> str:
 
 
 def sanatize_line(line: str) -> str:
-    return line.split(" #")[0]
+    return line.split("#")[0].strip()
