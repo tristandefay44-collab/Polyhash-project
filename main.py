@@ -24,7 +24,7 @@ def start():
         game.board.print_board()
         print(game.weight_list())   
     if make_excel:
-        print(excel_creation(game))
+        print(excel_creation(game,"_"+input_file[9]))
 
 if __name__ == "__main__":
     start()

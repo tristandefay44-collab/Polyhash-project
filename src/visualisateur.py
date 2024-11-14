@@ -19,11 +19,11 @@ def generate_color_gradient(n):
 
     return gradient
 
-def excel_creation(game):
-    excel_creation_and_weight(game)
+def excel_creation(game,nom):
+    excel_creation_and_weight(game,nom)
     print("Excel créé")
 
-def excel_creation_and_weight(game: Game):
+def excel_creation_and_weight(game: Game,nom):
     weight_board=game.weight_board()
     weight_liste=game.weight_list()
     longueur= len(weight_liste.keys())
@@ -40,7 +40,7 @@ def excel_creation_and_weight(game: Game):
                 cell.fill = PatternFill(start_color="D3D3D3", end_color="D3D3D3", fill_type="solid")
     target_creation(game,sheet)
     start_creation(game,sheet)
-    workbook.save("outputs/map.xlsx")
+    workbook.save("outputs/map"+nom+".xlsx")
 
 def target_creation(game,sheet):
     for i in game.board.targets:
