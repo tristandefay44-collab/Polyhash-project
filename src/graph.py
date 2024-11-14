@@ -16,3 +16,16 @@ class Graph:
                         for i in [-1, 0, 1]:
                             if y + i >= 0 and y + i < board.n_layers:
                                 self.edges.append(((x, y + i, z), dest))
+
+# première fct : path (pas d'optimisation, juste essayer d'atteindre la cible) teste si 
+# qu'est-ce qui rapproche le plus entre monter descendre ou prendre le vent direct
+# choisit l'option la plus "rapprochante" 
+
+
+def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]): # basé sur l'algorithme de 
+    v = graph.vertices
+    e = graph.edges
+    xt = target[0]
+    yt = target[1]
+    zt = target[2]
+    
