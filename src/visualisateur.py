@@ -50,4 +50,5 @@ def target_creation(game,sheet):
 def start_creation(game,sheet):
     start_coos=game.board.start
     cell = sheet.cell(start_coos[0]+1,start_coos[1]+1,value="S")
+    cell.fill = PatternFill(start_color="000000", end_color="000000", fill_type="solid")
     return sheet
