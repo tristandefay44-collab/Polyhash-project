@@ -1,11 +1,11 @@
 class Board:
-    layers: list[list[tuple[int, int]]]
+    layers: list[list[list[tuple[int, int]]]]
     start: tuple[int, int]
     targets: list[tuple[int, int]]
 
     def __init__(
         self,
-        layers: list[tuple[int, int]],
+        layers: list[list[list[tuple[int, int]]]],
         start: tuple[int, int],
         targets: list[tuple[int, int]],
     ) -> None:
