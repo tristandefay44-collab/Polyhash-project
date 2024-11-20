@@ -29,25 +29,26 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
             if ballons[ballon] == None:
                 if actions[turn][ballon] == 1:
                     ballons[ballon] = Ballon(*game.board.start)
-            if ballons[ballon].y == -100:
-                continue
-            else:
-                coords = ballons[ballon]
-                coords.y += actions[turn][ballon]
-                if coords.y < 0 or coords.y >= game.board.n_layers:
-                    raise PositionException(f"{ballon} got out of the playground")
-                try:
-                    wind = game.board.wind_for_coords(coords.x, coords.y, coords.z)
-                    coords.x += wind[0]
-                    coords.z = (coords.z + wind[1]) % game.board.width
-                except IndexError:
-                    coords.y = -100
-                    coords.x = -100
-                    coords.z = -100
-                if not game.board.coordinates_on_board(coords.x, coords.z):
-                    coords.y = -100
-                    coords.x = -100
-                    coords.z = -100
+            if ballons[ballon] != None:
+                if ballons[ballon].y == -100:
+                    continue
+                else:
+                    coords = ballons[ballon]
+                    coords.y += actions[turn][ballon]
+                    if coords.y < 0 or coords.y >= game.board.n_layers:
+                        raise PositionException(f"{ballon} got out of the playground")
+                    try:
+                        wind = game.board.wind_for_coords(coords.x, coords.y, coords.z)
+                        coords.x += wind[0]
+                        coords.z = (coords.z + wind[1]) % game.board.width
+                    except IndexError:
+                        coords.y = -100
+                        coords.x = -100
+                        coords.z = -100
+                    if not game.board.coordinates_on_board(coords.x, coords.z):
+                        coords.y = -100
+                        coords.x = -100
+                        coords.z = -100
 
             if show_grid:
                 _display_turn_for_ballon(game, ballon, ballons[ballon])
