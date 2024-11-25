@@ -57,9 +57,18 @@ class Board:
     def path_from_a_to_b(self, xa: int, ya: int, za: int, xb: int, zb: int):
         pass
 
-
+class Baloon:
+    def __init__(
+        self,
+        pos: tuple[int, int],
+        target: tuple[int,int],
+        layer: int,
+    )-> None:
+        self.pos=pos 
+        self.target=target
+        self.layer=layer
 class Game:
-    n_ballons: int
+    list_baloon : list[Baloon]
     turn_count: int
     ballon_radius: int
 
@@ -73,11 +82,12 @@ class Game:
         turn_count: int,
         ballon_radius: int,
         n_ballons: int,
+        list_baloon : list[Baloon],
     ) -> None:
         self.turn_count = turn_count
         self.ballon_radius = ballon_radius
         self.n_ballons = n_ballons
-
+        self.list_baloon=[]
         self.board = Board(layers, start, targets)
 
     def a_in_range_b(self, xa: int, za: int, xb: int, zb: int):

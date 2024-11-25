@@ -1,4 +1,4 @@
-from src.datas import Game
+from src.datas import Game, Baloon
 from src.sanatize import sanatize_line
 
 
@@ -18,7 +18,10 @@ def parse_input_file(file: str):
     targets = []
     for i in range(n_targets):
         targets.append(tuple(map(int, lines[3 + i].split(" "))))
-
+    # create the list of baloons
+    list_baloon=[]
+    for nomber in range(n_ballons):
+        list_baloon.append(Baloon(start,(0,0),-1))
     # read board
     layers = []
     for i_layer in range(n_layers):
@@ -29,7 +32,7 @@ def parse_input_file(file: str):
             )
         layers.append(rows)
 
-    return Game(layers, start, targets, turn_count, ballon_radius, n_ballons)
+    return Game(layers, start, targets, turn_count, ballon_radius, n_ballons,list_baloon)
 
 
 def parse_row(line: str, n_colls: int) -> list[tuple[int, int]]:
