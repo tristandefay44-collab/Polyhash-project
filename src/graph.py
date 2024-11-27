@@ -17,7 +17,7 @@ class Graph:
                             if y + i >= 0 and y + i < board.n_layers:
                                 self.edges.append(((x, y + i, z), dest))
 
-def Is_connexe(graph:Graph):
+def is_connexe(graph:Graph):
     visited=[graph.edges[0][0],graph.edges[0][1]]
     waiting_room=[]
     edges=graph.edges
@@ -35,7 +35,7 @@ def Is_connexe(graph:Graph):
         waiting_room=[]
     return visited==graph.vertices
 
-def are_joignable(graph: Graph,start:list[tuple[int, int, int]], target:list[tuple[int, int, int]]):
+def can_be_joined(graph: Graph,start:list[tuple[int, int, int]], target:list[tuple[int, int, int]]):
     visited=[start]
     waiting_room=[]
     edges=graph.edges
