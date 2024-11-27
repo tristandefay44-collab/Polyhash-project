@@ -1,3 +1,4 @@
+from math import sqrt
 from src.datas import Board
 
 
@@ -70,7 +71,7 @@ def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]
     zt = target[2]
     roof = 100
     pa=[(start[0],start[1]+1,start[2])]
-    if not joignable(graph, target, start):
+    if not graph.can_be_joined(target, start):
         return None
     else:
         x=start[0]
