@@ -69,7 +69,7 @@ def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]
     yt = target[1]
     zt = target[2]
     roof = 100
-    path=[(start[0],start[1]+1,start[2])]
+    pa=[(start[0],start[1]+1,start[2])]
     if not joignable(graph, target, start):
         return None
     else:
@@ -115,11 +115,5 @@ def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]
             da=min(di)
             for i in range(3):
                 if di[i]==da:
-                    path.append(p[i])
-    return path
-
-            
-
-                        
-                        
-                
+                    pa.append(p[i])
+    return pa
