@@ -17,44 +17,44 @@ class Graph:
                             if y + i >= 0 and y + i < board.n_layers:
                                 self.edges.append(((x, y + i, z), dest))
 
-def is_connexe(graph:Graph):
-    visited=[graph.edges[0][0],graph.edges[0][1]]
-    waiting_room=[]
-    edges=graph.edges
-    while True:
-        change=False
-        for j in edges:
-            if j[0] in visited and j[1] not in visited:
-                visited.append(j[1])
-                change=True
-            elif j[1] not in visited and j[0] not in visited:
-                waiting_room.append(j)
-        if not change:
-            break
-        edges=waiting_room
+    def is_connexe(self):
+        visited=[self.edges[0][0],self.edges[0][1]]
         waiting_room=[]
-    return visited==graph.vertices
+        edges=self.edges
+        while True:
+            change=False
+            for j in edges:
+                if j[0] in visited and j[1] not in visited:
+                    visited.append(j[1])
+                    change=True
+                elif j[1] not in visited and j[0] not in visited:
+                    waiting_room.append(j)
+            if not change:
+                break
+            edges=waiting_room
+            waiting_room=[]
+        return visited==self.vertices
 
-def can_be_joined(graph: Graph,start:list[tuple[int, int, int]], target:list[tuple[int, int, int]]):
-    visited=[start]
-    waiting_room=[]
-    edges=graph.edges
-    while True:
-        change=False
-        for j in edges:
-            if j[0] in visited and j[1] not in visited:
-                visited.append(j[1])
-                change=True
-            elif j[1] not in visited and j[0] not in visited:
-                waiting_room.append(j)
-        if target in visited:
-            return True
-        if not change:
-            break
-        edges=waiting_room
+    def can_be_joined(self,start:list[tuple[int, int, int]], target:list[tuple[int, int, int]]):
+        visited=[start]
         waiting_room=[]
-    
-    return False
+        edges=self.edges.copy()
+        while True:
+            change=False
+            for j in edges:
+                if j[0] in visited and j[1] not in visited:
+                    visited.append(j[1])
+                    change=True
+                elif j[1] not in visited and j[0] not in visited:
+                    waiting_room.append(j)
+            if target in visited:
+                return True
+            if not change:
+                break
+            edges=waiting_room
+            waiting_room=[]
+        
+        return False
 
 
 # première fct : path (pas d'optimisation, juste essayer d'atteindre la cible) teste si 
