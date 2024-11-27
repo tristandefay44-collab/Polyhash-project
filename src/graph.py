@@ -68,4 +68,58 @@ def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]
     xt = target[0]
     yt = target[1]
     zt = target[2]
-    
+    roof = 100
+    path=[(start[0],start[1]+1,start[2])]
+    if not joignable(graph, target, start):
+        return None
+    else:
+        x=start[0]
+        y=start[1]
+        z=start[2]
+        while (x, y, z) != (xt, yt, zt):
+            di=[10000000000,100000000,1000000000]
+            p=[(),(),()]
+            if y != 1 and y != roof:
+                vy=[0,-1,1]
+                for i in range(len(vy)):
+                    y=y+vy[i]
+                    da=sqrt((x-xt)**2+(y-yt)**2+(z-zt)**2)
+                    n=neighbour(graph,(x,y,z))
+                    for i in range(len(n)):
+                        d=sqrt((n[i][0]-xt)**2+(n[i][1]-yt)**2+(n[i][2]-zt)**2)
+                        if d<di[i]:
+                            di[i]=d
+                            p[i]=(n[i])
+            elif y==roof:
+                vy=[0,-1]
+                for i in range(len(vy)):
+                    y=y+vy[i]
+                    da=sqrt((x-xt)**2+(y-yt)**2+(z-zt)**2)
+                    n=neighbour(graph,(x,y,z))
+                    for i in range(len(n)):
+                        d=sqrt((n[i][0]-xt)**2+(n[i][1]-yt)**2+(n[i][2]-zt)**2)
+                        if d<di[i]:
+                            di[i]=d
+                            p[i]=(n[i])
+            else:
+                vy=[0,1]
+                for i in range(len(vy)):
+                    y=y+vy[i]
+                    da=sqrt((x-xt)**2+(y-yt)**2+(z-zt)**2)
+                    n=neighbour(graph,(x,y,z))
+                    for i in range(len(n)):
+                        d=sqrt((n[i][0]-xt)**2+(n[i][1]-yt)**2+(n[i][2]-zt)**2)
+                        if d<di[i]:
+                            di[i]=d
+                            p[i]=(n[i])
+            da=min(di)
+            for i in range(3):
+                if di[i]==da:
+                    path.append(p[i])
+    return path
+
+            
+
+                        
+                        
+                
