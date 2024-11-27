@@ -35,7 +35,7 @@ class Graph:
             waiting_room=[]
         return visited==self.vertices
 
-    def can_be_joined(self,start:list[tuple[int, int, int]], target:list[tuple[int, int, int]]):
+    def can_be_joined(self,start:tuple[int, int, int], target:tuple[int, int, int]):
         visited=[start]
         waiting_room=[]
         edges=self.edges.copy()
