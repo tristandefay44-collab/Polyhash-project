@@ -118,6 +118,15 @@ class Game:
             total_grid.append(line)
         return total_grid
     
+    def weight_board_with_bloon(self):
+        board=self.weight_board().copy()
+        for baloon in self.list_baloon :
+            for x in range(self.ballon_radius) :
+                for z in range(self.ballon_radius):
+                    if a_in_range_b(self, baloon.pos[0], baloon.pos[1], baloon.pos[0]-x, baloon.pos[1]-z)
+                        board[baloon.pos[0]-x][baloon.pos[1]-z]=0
+        return board
+
     def weight_list(self):
         total_grid = self.weight_board()
         target_by_weight={}
