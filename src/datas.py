@@ -119,6 +119,8 @@ class Game:
         return total_grid
     
     def weight_board_with_bloon(self):
+        if self.list_baloon==[]:
+            return None
         board=self.weight_board().copy()
         for baloon in self.list_baloon :
             for x in range(self.ballon_radius) :
