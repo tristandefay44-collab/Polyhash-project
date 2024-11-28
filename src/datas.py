@@ -125,7 +125,7 @@ class Game:
         for baloon in self.list_baloon :
             for x in range(self.ballon_radius) :
                 for z in range(self.ballon_radius):
-                    if a_in_range_b(self, baloon.pos[0], baloon.pos[1], baloon.pos[0]-x, baloon.pos[1]-z)
+                    if self.a_in_range_b(self, baloon.pos[0], baloon.pos[1], baloon.pos[0]-x, baloon.pos[1]-z)
                         board[baloon.pos[0]-x][baloon.pos[1]-z]=0
         return board
 
