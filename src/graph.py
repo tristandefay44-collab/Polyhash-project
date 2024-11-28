@@ -5,18 +5,20 @@ from src.datas import Board
 class Graph:
     vertices: list[tuple[int, int, int]] = []  # alors, ça veut dire sommets
     edges: list[tuple[tuple[int, int, int], tuple[int, int, int]]] = []
+    dict_edges: dict[tuple[int,int,int],list[tuple[int,int,int]]] ={}
     def __init__(self, board: Board):
         for x in range(board.height):
             for z in range(board.width):
                 for y in range(board.n_layers):
                     self.vertices.append((x, y, z))
+                    self.dict_edges[(x,y,z)]=[]
                     wind = board.wind_for_coords(x, y, z)
                     dest = (x + wind[0], y, (z + wind[1]) % board.width)
                     if board.coordinates_on_board(dest[0], dest[2]):
                         for i in [-1, 0, 1]:
                             if y + i >= 0 and y + i < board.n_layers:
                                 self.edges.append(((x, y + i, z), dest))
-
+                                self.dict_edges[x,y,z].append(dest)
     def is_connexe(self):
         visited=[self.edges[0][0],self.edges[0][1]]
         waiting_room=[]
@@ -56,6 +58,24 @@ class Graph:
         
         return False
 
+    def better_can_be_join(self,start: tuple[int,int,int],target: tuple[int,int,int]):
+        visited=[start]
+        waiting_room=[start]
+        dict=self.dict_edges.copy()
+        while True:
+            if waiting_room==[]:
+                return False
+            sommet=waiting_room.pop(0)
+            if sommet==target:
+                return True
+            visited.append(sommet)
+            for neighbourgh in dict[sommet]:
+                if neighbourgh not in visited:
+                    waiting_room.append(neighbourgh)
+                    change=True
+            if not change:
+                break
+        return False
 
 # première fct : path (pas d'optimisation, juste essayer d'atteindre la cible) teste si 
 # qu'est-ce qui rapproche le plus entre monter descendre ou prendre le vent direct

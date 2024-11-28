@@ -55,3 +55,5 @@ def test_is_connexe():
 
     assert not graph.can_be_joined((0, 0, 0), (1, 1, 1))
     assert graph.can_be_joined((1, 1, 1), (0, 1, 1))
+    assert not graph.better_can_be_join((0, 0, 0), (1, 1, 1))
+    assert graph.better_can_be_join((1, 1, 1), (0, 1, 1))
