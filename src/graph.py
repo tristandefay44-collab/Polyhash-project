@@ -81,8 +81,15 @@ class Graph:
 # qu'est-ce qui rapproche le plus entre monter descendre ou prendre le vent direct
 # choisit l'option la plus "rapprochante" 
 
+def neighbours(graph: Graph, origin : tuple[int, int, int]):
+    ene=graph.dict_edges(origin)
+    
 
-def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]): # basé sur l'algorithme de 
+
+
+
+
+def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]): # basé sur l'algorithme de rien parce que flûte
     v = graph.vertices
     e = graph.edges
     xt = target[0]
@@ -104,34 +111,43 @@ def path(graph: Graph, target: tuple[int, int, int], start: tuple[int, int, int]
                 for i in range(len(vy)):
                     y = y + vy[i]
                     da = sqrt((x - xt)**2 + (y - yt)**2 + (z - zt)**2)
-                    n = neighbour(graph,(x,y,z))
+                    n = graph.dict_edges[(x,y,z)]
                     for i in range(len(n)):
-                        d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
-                        if d < di[i]:
-                            di[i] = d
-                            p[i] = (n[i])       
+                        if can_be_joined(start=n[i],target=target):
+                            d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
+                            if d < di[i]:
+                                di[i] = d
+                                p[i] = (n[i])
+                        else:
+                            pass
             elif y == roof:
                 vy = [0,-1]
                 for i in range(len(vy)):
                     y = y + vy[i]
                     da = sqrt((x - xt)**2 + (y - yt)**2 + (z - zt)**2)
-                    n = neighbour(graph,(x,y,z))
+                    n = graph.dict_edges[(x,y,z)]
                     for i in range(len(n)):
-                        d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
-                        if d < di[i]:
-                            di[i] = d
-                            p[i] = (n[i])
+                        if can_be_joined(start=n[i],target=target):
+                            d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
+                            if d < di[i]:
+                                di[i] = d
+                                p[i] = (n[i])
+                        else:
+                            pass
             else:
                 vy = [0,-1,1]
                 for i in range(len(vy)):
                     y = y + vy[i]
                     da = sqrt((x - xt)**2 + (y - yt)**2 + (z - zt)**2)
-                    n = neighbour(graph,(x,y,z))
+                    n = graph.dict_edges[(x,y,z)]
                     for i in range(len(n)):
-                        d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
-                        if d < di[i]:
-                            di[i] = d
-                            p[i] = (n[i])
+                        if can_be_joined(start=n[i],target=target):
+                            d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
+                            if d < di[i]:
+                                di[i] = d
+                                p[i] = (n[i])
+                        else:
+                            pass
             da = min(di)
             for i in range(3):
                 if di[i] == da:
