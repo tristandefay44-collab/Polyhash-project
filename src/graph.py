@@ -11,14 +11,16 @@ class Graph:
             for z in range(board.width):
                 for y in range(board.n_layers):
                     self.vertices.append((x, y, z))
-                    self.dict_edges[(x,y,z)]=[]
                     wind = board.wind_for_coords(x, y, z)
                     dest = (x + wind[0], y, (z + wind[1]) % board.width)
                     if board.coordinates_on_board(dest[0], dest[2]):
                         for i in [-1, 0, 1]:
                             if y + i >= 0 and y + i < board.n_layers:
                                 self.edges.append(((x, y + i, z), dest))
-                                self.dict_edges[x,y,z].append(dest)
+                                try:
+                                    self.dict_edges[(x,y+i,z)].append(dest)
+                                except Exception e:
+                                    self.dict_edges[(x, y+i, zt)] = [dest]
     def is_connexe(self):
         visited=[self.edges[0][0],self.edges[0][1]]
         waiting_room=[]
