@@ -11,6 +11,7 @@ def test_graph():
         (0, 0),
         [(1, 1)],
     )
+    
     graph = Graph(board)
 
     assert sorted(graph.vertices) == sorted(
@@ -31,9 +32,9 @@ def test_graph():
             ((0, 1, 0), (0, 0, 1)),
             ((0, 0, 1), (0, 0, 0)),
             ((0, 1, 1), (0, 0, 0)),
-            ((1, 0, 0), (1, 0, 1)),
-            ((1, 1, 0), (1, 0, 1)),
-            ((1, 0, 0), (0, 1, 0)),
+            ((1, 0, 0), (1, 0, 1)), 
+            ((1, 1, 0), (1, 0, 1)), 
+            ((1, 0, 0), (0, 1, 0)), 
             ((1, 1, 0), (0, 1, 0)),
             ((1, 0, 1), (1, 0, 0)),
             ((1, 1, 1), (1, 0, 0)),
@@ -55,8 +56,22 @@ def test_is_connexe():
 
     assert not graph.can_be_joined((0, 0, 0), (1, 1, 1))
     assert graph.can_be_joined((1, 1, 1), (0, 1, 1))
-    assert not graph.better_can_be_join((0, 0, 0), (1, 1, 1))
-    assert graph.better_can_be_join((1, 1, 1), (0, 1, 1))
+    assert graph.can_be_joined((1,1,1),(1,0,0))
+    
+def test_neighbours():
+    board = Board(
+        [
+            [[(0, 1), (0, 1)], [(0, 1), (0, 1)]],
+            [[(-1, 0), (-1, 0)], [(-1, 0), (-1, 0)]],
+        ],
+        (0, 0),
+        [(1, 1)],
+    )
+    graph = Graph(board)
+
+    assert graph.dict_edges=={(0)}
+
+
 
 def test_path():
     board = Board(
@@ -68,4 +83,6 @@ def test_path():
         [(1, 1)],
     )
     graph = Graph(board)
-    print (graph.path((1, 1, 1), (0, 1, 1)))
+    assert graph.path((0,0,0),(0,1,1)) == None
+    assert graph.path((1,1,1),(1,0,0)) == [(1,1,1),(1,0,0)]
+    assert graph.path((1,1,1),(1,0,1)) == [(1,1,1),(1,0,0),(1,0,1)]
