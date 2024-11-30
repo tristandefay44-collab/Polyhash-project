@@ -57,3 +57,15 @@ def test_is_connexe():
     assert graph.can_be_joined((1, 1, 1), (0, 1, 1))
     assert not graph.better_can_be_join((0, 0, 0), (1, 1, 1))
     assert graph.better_can_be_join((1, 1, 1), (0, 1, 1))
+
+def test_path():
+    board = Board(
+        [
+            [[(0, 1), (0, 1)], [(0, 1), (0, 1)]],
+            [[(-1, 0), (-1, 0)], [(-1, 0), (-1, 0)]],
+        ],
+        (0, 0),
+        [(1, 1)],
+    )
+    graph = Graph(board)
+    print (graph.path((1, 1, 1), (0, 1, 1)))
