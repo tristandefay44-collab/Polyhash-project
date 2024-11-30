@@ -5,7 +5,7 @@ from src.datas import Board
 class Graph:
     vertices: list[tuple[int, int, int]] = []  # alors, ça veut dire sommets
     edges: list[tuple[tuple[int, int, int], tuple[int, int, int]]] = []
-    dict_edges: dict[tuple[int,int,int],list[tuple[int,int,int]]] ={}
+    dict_edges: dict[tuple[int,int,int],set[tuple[int,int,int]]] ={}
     def __init__(self, board: Board):
         for x in range(board.height):
             for z in range(board.width):
@@ -18,9 +18,9 @@ class Graph:
                             if y + i >= 0 and y + i < board.n_layers:
                                 self.edges.append(((x, y + i, z), dest))
                                 try:
-                                    self.dict_edges[(x,y+i,z)].append(dest)
-                                except Exception e:
-                                    self.dict_edges[(x, y+i, zt)] = [dest]
+                                    self.dict_edges[(x,y+i,z)].add(dest)
+                                except Exception :
+                                    self.dict_edges[(x, y+i, z)] = set([dest])
     def is_connexe(self):
         visited=[self.edges[0][0],self.edges[0][1]]
         waiting_room=[]
@@ -92,7 +92,7 @@ class Graph:
         zt = target[2]
         roof = 1
         pa = [(start[0],start[1],start[2])]
-        if self.can_be_joined(start, target)==False:
+        if not self.can_be_joined(start, target):
             return None
         else:
             x = start[0]
@@ -106,9 +106,9 @@ class Graph:
                     for i in range(len(vy)):
                         y = y + vy[i]
                         da = sqrt((x - xt)**2 + (y - yt)**2 + (z - zt)**2)
-                        n = self.dict_edges[(x,y,z)]
+                        n = list(self.dict_edges[(x,y,z)])
                         for i in range(len(n)):
-                            if self.can_be_joined(start=n[i],target=target)==True:
+                            if self.can_be_joined(start=n[i],target=target):
                                 d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
                                 if d < di[i]:
                                     di[i] = d
@@ -118,9 +118,9 @@ class Graph:
                     for i in range(len(vy)):
                         y = y + vy[i]
                         da = sqrt((x - xt)**2 + (y - yt)**2 + (z - zt)**2)
-                        n = self.dict_edges[(x,y,z)]
+                        n = list(self.dict_edges[(x,y,z)])
                         for i in range(len(n)):
-                            if self.can_be_joined(start=n[i],target=target)==True:
+                            if self.can_be_joined(start=n[i],target=target):
                                 d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
                                 if d < di[i]:
                                     di[i] = d
@@ -130,9 +130,9 @@ class Graph:
                     for i in range(len(vy)):
                         y = y + vy[i]
                         da = sqrt((x - xt)**2 + (y - yt)**2 + (z - zt)**2)
-                        n = self.dict_edges[(x,y,z)]
+                        n = list(self.dict_edges[(x,y,z)])
                         for i in range(len(n)):
-                            if self.can_be_joined(start=n[i],target=target)==True:
+                            if self.can_be_joined(start=n[i],target=target):
                                 d = sqrt((n[i][0] - xt)**2 + (n[i][1] - yt)**2 + (n[i][2] - zt)**2)
                                 if d < di[i]:
                                     di[i] = d
