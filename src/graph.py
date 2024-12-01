@@ -59,13 +59,7 @@ class Graph:
                 break
         return False
 
-    # première fct : path (pas d'optimisation, juste essayer d'atteindre la cible) teste si
-    # qu'est-ce qui rapproche le plus entre monter descendre ou prendre le vent direct
-    # choisit l'option la plus "rapprochante"
-
-    def path(
-        self, start: tuple[int, int, int], target: tuple[int, int, int]
-    ):  # basé sur l'algorithme de rien parce que flûte
+    def path(self, start: tuple[int, int, int], target: tuple[int, int, int]): 
         v = self.vertices
         e = self.edges
         xt = target[0]
