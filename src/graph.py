@@ -59,14 +59,12 @@ class Graph:
                 break
         return False
 
-    def path(self, start: tuple[int, int, int], target: tuple[int, int, int]): 
-        v = self.vertices
-        e = self.edges
+    def path(self, start: tuple[int, int, int], target: tuple[int, int, int]):
         xt = target[0]
         yt = target[1]
         zt = target[2]
-        roof = 1
-        pa = [(start[0], start[1], start[2])]
+        pathing = [(start[0], start[1], start[2])]
+        movement = []
         if not self.can_be_joined(start, target):
             return None
         else:
@@ -74,61 +72,23 @@ class Graph:
             y = start[1]
             z = start[2]
             while (x, y, z) != (xt, yt, zt):
-                di = [1000000000, 1000000000, 1000000000]
-                p = []
-                if y == 0:
-                    vy = [0, 1]
-                    for i in range(len(vy)):
-                        y = y + vy[i]
-                        da = sqrt((x - xt) ** 2 + (y - yt) ** 2 + (z - zt) ** 2)
-                        n = list(self.dict_edges[(x, y, z)])
-                        for i in range(len(n)):
-                            if self.can_be_joined(start=n[i], target=target):
-                                d = sqrt(
-                                    (n[i][0] - xt) ** 2
-                                    + (n[i][1] - yt) ** 2
-                                    + (n[i][2] - zt) ** 2
-                                )
-                                if d < di[i]:
-                                    di[i] = d
-                                    p.append(n[i])
-                elif y == roof:
-                    vy = [0, -1]
-                    for i in range(len(vy)):
-                        y = y + vy[i]
-                        da = sqrt((x - xt) ** 2 + (y - yt) ** 2 + (z - zt) ** 2)
-                        n = list(self.dict_edges[(x, y, z)])
-                        for i in range(len(n)):
-                            if self.can_be_joined(start=n[i], target=target):
-                                d = sqrt(
-                                    (n[i][0] - xt) ** 2
-                                    + (n[i][1] - yt) ** 2
-                                    + (n[i][2] - zt) ** 2
-                                )
-                                if d < di[i]:
-                                    di[i] = d
-                                    p.append(n[i])
-                else:
-                    vy = [0, -1, 1]
-                    for i in range(len(vy)):
-                        y = y + vy[i]
-                        da = sqrt((x - xt) ** 2 + (y - yt) ** 2 + (z - zt) ** 2)
-                        n = list(self.dict_edges[(x, y, z)])
-                        for i in range(len(n)):
-                            if self.can_be_joined(start=n[i], target=target):
-                                d = sqrt(
-                                    (n[i][0] - xt) ** 2
-                                    + (n[i][1] - yt) ** 2
-                                    + (n[i][2] - zt) ** 2
-                                )
-                                if d < di[i]:
-                                    di[i] = d
-                                    p.append(n[i])
-                da = min(di)
-                for i in range(len(p)):
-                    if di[i] == da:
-                        pa.append(p[i])
-                        x = p[i][0]
-                        y = p[i][1]
-                        z = p[i][2]
-        return pa
+                distance_neighbour_target = []
+                dist_point_target = sqrt((x - xt) ** 2 + (y - yt) ** 2 + (z - zt) ** 2)
+                neighbours = list(self.dict_edges[(x, y, z)])
+                for j in range(len(neighbours)):
+                    if self.can_be_joined(start=neighbours[j], target=target):
+                        dist_point_target = sqrt(
+                            (neighbours[j][0] - xt) ** 2
+                            + (neighbours[j][1] - yt) ** 2
+                            + (neighbours[j][2] - zt) ** 2
+                        )
+                        distance_neighbour_target.append(dist_point_target)
+                next_dist = min(distance_neighbour_target)
+                for i in range(len(distance_neighbour_target)):
+                    if distance_neighbour_target[i] == next_dist:
+                        pathing.append(neighbours[i])
+                        movement.append(y-neighbours[i][1])
+                        x = neighbours[i][0]
+                        y = neighbours[i][1]
+                        z = neighbours[i][2]
+        return pathing, movement
