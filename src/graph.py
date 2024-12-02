@@ -63,7 +63,7 @@ class Graph:
         xt = target[0]
         yt = target[1]
         zt = target[2]
-        pathing = [(start[0], start[1], start[2])]
+        pathing = [start]
         movement = []
         if not self.can_be_joined(start, target):
             return None
@@ -87,7 +87,7 @@ class Graph:
                 for i in range(len(distance_neighbour_target)):
                     if distance_neighbour_target[i] == next_dist:
                         pathing.append(neighbours[i])
-                        movement.append(y-neighbours[i][1])
+                        movement.append(y - neighbours[i][1])
                         x = neighbours[i][0]
                         y = neighbours[i][1]
                         z = neighbours[i][2]
