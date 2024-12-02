@@ -1,11 +1,15 @@
 import argparse
-from src.parser_ import parse_input_file
+from src.parser_ import make_output_file, parse_input_file
 from src.visualisateur import excel_creation
+
+from src.strategies.random import strategie as random
+
 
 def start():
     parser = argparse.ArgumentParser()
     parser.add_argument("input_file", type=str)
     parser.add_argument("output_file", type=str)
+    parser.add_argument("--method", type=str, required=False, default="random")
     parser.add_argument("--show_grid", required=False, action="store_true")
     parser.add_argument("--make_excel", required=False, action="store_true")
     args = parser.parse_args()
@@ -14,6 +18,7 @@ def start():
     output_file = args.output_file
     show_grid = args.show_grid
     make_excel = args.make_excel
+    method = args.method
 
     print(f"Reading file {input_file}")
     game = parse_input_file(input_file)
@@ -22,9 +27,18 @@ def start():
     )
     if show_grid:
         game.board.print_board()
-        print(game.weight_list())   
+        print(game.weight_list())
     if make_excel:
-        print(excel_creation(game,"_"+input_file[9]))
+        print(excel_creation(game, "_" + input_file[9]))
+
+    match method:
+        case "random":
+            result = random(game)
+        case _:
+            result = random(game)
+
+    make_output_file(output_file, result)
+
 
 if __name__ == "__main__":
     start()

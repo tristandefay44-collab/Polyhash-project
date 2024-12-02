@@ -53,14 +53,14 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
             if show_grid:
                 _display_turn_for_ballon(game, ballon, ballons[ballon])
 
-        for target in game.board.targets:
-            if any(
-                game.a_in_range_b(ballon.x, ballon.z, target[0], target[1])
-                for ballon in ballons.values()
-            ):
-                points += 1
-                if show_grid:
-                    print(f"{target} is being provided internet access")
+            for target in game.board.targets:
+                if any(
+                    game.a_in_range_b(ballon.x, ballon.z, target[0], target[1])
+                    for ballon in ballons.values()
+                ):
+                    points += 1
+                    if show_grid:
+                        print(f"{target} is being provided internet access")
         if show_grid:
             print(f"Score: {points}")
         if step_by_step:
