@@ -100,8 +100,8 @@ def test_is_connexe(graph, pointa, pointb, expected):
     ("graph", "pointa", "pointb", "expected"),
     [
         (GRAPH, (0, 0, 0), (0, 1, 1), None),
-        (GRAPH, (1, 1, 1), (1, 0, 0), [(1, 1, 1), (1, 0, 0)]),
-        (GRAPH, (1, 1, 1), (1, 0, 1), [(1, 1, 1), (1, 0, 0), (1, 0, 1)]),
+        (GRAPH, (1, 1, 1), (1, 0, 0), ([(1, 1, 1), (1, 0, 0)],[1])),
+        (GRAPH, (1, 1, 1), (1, 0, 1), ([(1, 1, 1), (1, 0, 0), (1, 0, 1)], [1, 0])),
     ],
 )
 def test_path(graph, pointa, pointb, expected):
