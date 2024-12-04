@@ -5,7 +5,7 @@ def strategie(game: Game) -> list[list[int]]:
     index=0
     map_weight= dict(sorted(game.weight_list().copy().items(), key=lambda t: t[0],reverse=True))
     graph=Graph(game.board)
-    for _ in range(len(game.n_ballons)):
+    for _ in range(game.n_ballons):
         game.list_baloon.append(Baloon((game.start,game.start,0,0)))
 
     while nb_tour<game.turn_count:

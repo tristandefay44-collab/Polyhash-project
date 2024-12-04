@@ -62,7 +62,7 @@ class Baloon:
     def __init__(
         self,
         pos: list[int, int],
-        target: tuple[int, int],
+        target: list[int, int],
         layer: int,
         weight: int,
         path: list[int] = [],
