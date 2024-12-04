@@ -1,5 +1,6 @@
 import argparse
-from src.parser_ import make_output_file, parse_input_file
+from src.output import make_output_file
+from src.parser_ import parse_input_file
 from src.visualisateur import excel_creation
 
 from src.strategies.random import strategie as random
