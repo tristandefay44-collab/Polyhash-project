@@ -85,7 +85,7 @@ class Graph:
                 for i in range(len(distance_neighbour_target)):
                     if distance_neighbour_target[i] == next_dist:
                         pathing.append(neighbours[i])
-                        movement.append(y - neighbours[i][1])
+                        movement.append(neighbours[i][1] - y)
                         x = neighbours[i][0]
                         y = neighbours[i][1]
                         z = neighbours[i][2]
