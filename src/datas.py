@@ -60,15 +60,19 @@ class Board:
 class Baloon:
     def __init__(
         self,
-        pos: tuple[int, int],
+        pos: list[int, int],
         target: tuple[int,int],
         layer: int,
         weight: int,
+        path: list[int] = [],
+        total_path: list[int] = [],
     )-> None:
         self.pos=pos 
         self.target=target
         self.layer=layer
         self.weight =weight
+        self.path=path
+        self.total_path=total_path
 class Game:
     list_baloon : list[Baloon]
     turn_count: int
