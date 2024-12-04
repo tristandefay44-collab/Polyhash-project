@@ -61,8 +61,8 @@ class Board:
 class Baloon:
     def __init__(
         self,
-        pos: list[int, int],
-        target: list[int, int],
+        pos: tuple[int, int],
+        target: tuple[int, int],
         layer: int,
         weight: int,
         path: list[int] = [],
@@ -75,6 +75,8 @@ class Baloon:
         self.path = path
         self.total_path = total_path
 
+    def __str__(self) -> str:
+        return str(self.pos) + " y=" + str(self.layer)
 
 class Game:
     list_baloon: list[Baloon]
