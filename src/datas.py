@@ -163,6 +163,6 @@ class Game:
                 baloon.pos[0], baloon.layer, baloon.pos[1]
             )
             baloon.pos = (
-                (baloon.pos[0] + wind[0]) % self.board.height,
+                baloon.pos[0] + wind[0],
                 (baloon.pos[1] + wind[1]) % self.board.width,
             )
