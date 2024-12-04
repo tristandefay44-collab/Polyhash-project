@@ -1,4 +1,5 @@
 from math import sqrt
+import math
 from src.datas import Board
 
 
@@ -78,7 +79,10 @@ class Graph:
                 dist_point_target = sqrt((x - xt) ** 2 + (z - zt) ** 2)
                 neighbours = list(self.dict_edges[(x, y, z)])
                 for j in range(len(neighbours)):
-                    if self.can_be_joined(start=neighbours[j], target=target) and self.dict_edges[neighbours[j]]!=[]:
+                    if (
+                        self.can_be_joined(start=neighbours[j], target=target)
+                        and self.dict_edges[neighbours[j]] != []
+                    ):
                         dist_point_target = sqrt(
                             (neighbours[j][0] - xt) ** 2 + (neighbours[j][2] - zt) ** 2
                         )
@@ -92,3 +96,35 @@ class Graph:
                         y = neighbours[i][1]
                         z = neighbours[i][2]
         return pathing, movement
+
+    def path2(self, start: tuple[int, int, int], target: tuple[int, int]):
+        x_prime = set()
+        dist = {start: 0}
+        for vert in self.vertices:
+            if vert != start:
+                dist[vert] = math.inf
+
+        current = start
+        preced = {}
+
+        while (current[0], current[2]) != target:
+            x_prime.add(current)
+            for x in self.dict_edges[current]:
+                if x not in x_prime:
+                    if dist[current] + 1 < dist[x]:
+                        dist[x] = dist[current] + 1
+                        preced[x] = current
+
+            min_dist = math.inf
+            for x in self.vertices:
+                if x not in x_prime:
+                    if dist[x] < min_dist:
+                        current = x
+                        min_dist = dist[x]
+        result = []
+        while current != start:
+            pre = preced[current]
+            result.insert(0, current[1] - pre[1])
+            current = pre
+        print(result, start[1])
+        return result

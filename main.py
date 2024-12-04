@@ -4,14 +4,14 @@ from src.parser_ import parse_input_file
 from src.visualisateur import excel_creation
 
 from src.strategies.random import strategie as random
-from src.strategies.Poids import strategie as Poids
+from src.strategies.basic_weight import strategie as basic_weight
 
 
 def start():
     parser = argparse.ArgumentParser()
     parser.add_argument("input_file", type=str)
     parser.add_argument("output_file", type=str)
-    parser.add_argument("--method", type=str, required=False, default="poids")
+    parser.add_argument("--method", type=str, required=False, default="basic_weight")
     parser.add_argument("--coords", type=str, required=False)
     parser.add_argument("--show_grid", required=False, action="store_true")
     parser.add_argument("--make_excel", required=False, action="store_true")
@@ -43,8 +43,8 @@ def start():
     match method:
         case "random":
             result = random(game)
-        case "poids":
-            result = Poids(game)
+        case "basic_weight":
+            result = basic_weight(game)
         case _:
             result = random(game)
 

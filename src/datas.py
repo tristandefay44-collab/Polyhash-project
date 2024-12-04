@@ -78,6 +78,7 @@ class Baloon:
     def __str__(self) -> str:
         return str(self.pos) + " y=" + str(self.layer)
 
+
 class Game:
     list_baloon: list[Baloon]
     turn_count: int
@@ -159,10 +160,13 @@ class Game:
 
     def push_baloons(self):
         for baloon in self.list_baloon:
-            wind = self.board.wind_for_coords(
-                baloon.pos[0], baloon.layer, baloon.pos[1]
-            )
-            baloon.pos = (
-                baloon.pos[0] + wind[0],
-                (baloon.pos[1] + wind[1]) % self.board.width,
-            )
+            try:
+                wind = self.board.wind_for_coords(
+                    baloon.pos[0], baloon.layer, baloon.pos[1]
+                )
+                baloon.pos = (
+                    baloon.pos[0] + wind[0],
+                    (baloon.pos[1] + wind[1]) % self.board.width,
+                )
+            except IndexError:
+                print("A baloon died")
