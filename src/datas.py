@@ -57,6 +57,17 @@ class Board:
     def path_from_a_to_b(self, xa: int, ya: int, za: int, xb: int, zb: int):
         pass
 
+    def nearest(self, coordonees: list[tuple[int, int]], baloon: tuple[int, int]):
+        dmin = 100000
+        best = -1
+        for i in range(len(coordonees)):
+            if (sqrt((coordonees[i][0]-baloon[0])**2+(coordonees[i][1]-baloon[1])**2))< dmin:
+                dmin = (sqrt((coordonees[i][0]-baloon[0])**2+(coordonees[i][1]-baloon[1])**2))
+                best = i
+        return coordonees[best]
+
+
+
 class Baloon:
     def __init__(
         self,
