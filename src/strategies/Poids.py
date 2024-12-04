@@ -44,5 +44,7 @@ def strategie(game: Game) -> list[list[int]]:
             nb_tour+=1 
             game.push_ballon()
             index=0
-    
-    return game.list_baloon
+    liste_instructe=[]
+    for i in game.list_baloon:
+        liste_instructe.append(i.total_path)
+    return liste_instructe
