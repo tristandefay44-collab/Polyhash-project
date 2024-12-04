@@ -6,4 +6,10 @@ def make_output_file(file: str, result: list[list[int]]):
     if len(folder):
         os.makedirs("/".join(file.split("/")[:-1]), exist_ok=True)
     with open(file, "w+") as f:
-        f.writelines("\n".join([" ".join(map(str, line)) for line in result]))
+        text = ""
+        for i in range(len(result[0])):
+            text += " ".join([str(l[i]) for l in result])
+            if i != len(result[0]) - 1:
+                text += "\n"
+        f.write(text)
+

@@ -10,35 +10,38 @@ def strategie(game: Game) -> list[list[int]]:
 
     while nb_tour<game.turn_count:
         current_baloon=game.list_baloon[index]
-
+        max_weight=0
         if current_baloon.target== game.board.start: #initialisation des cibles des ballons
-            first_weight = next(iter(map_weight.keys()))
-            first_target = next(iter(map_weight.values()))
-            current_baloon.target=first_target[0]
-            current_baloon.weight=first_weight
-            map_weight[next(iter(map_weight.keys()))].pop(0)
-            if len(map_weight[next(iter(map_weight.keys()))])==0:
-                del map_weight[next(iter(map_weight.keys()))]
+            for i in map_weight.keys():
+                print(i)
+                if i > max_weight and map_weight[i]!=[]:
+                    max_weight=i
+            first_target=map_weight[max_weight][0]
+            print(current_baloon.pos)
+            print(first_target)
+            print(len(graph.dict_edges.keys()))
+            current_baloon.target=first_target
+            current_baloon.weight=max_weight
+            map_weight[max_weight].pop(0)
             current_baloon.layer=0
             current_baloon.total_path.append(1)
             current_baloon.path=graph.path((current_baloon.pos[0],current_baloon.layer,current_baloon.pos[1]),current_baloon.target)[1]
             
 
         elif current_baloon.pos==current_baloon.target:
-            first_weight = next(iter(map_weight.keys()))
-            first_target = next(iter(map_weight.values()))
+            for i in map_weight.keys():
+                if i > max_weight and map_weight[i]!=[]:
+                    max_weight=i
+            first_target=map_weight[max_weight][0]
             weight_tmp=current_baloon.weight
             target_tmp=current_baloon.target
-            current_baloon.target=first_target[0]
-            current_baloon.weight=first_weight
+            current_baloon.target=first_target
+            current_baloon.weight=max_weight
             if weight_tmp in map_weight.keys():
                 map_weight[weight_tmp].append(target_tmp)
             else :
                 map_weight[weight_tmp]=first_target
-            print(current_baloon)
-            print(current_baloon.target)
             current_baloon.path=graph.path((current_baloon.pos[0],current_baloon.layer,current_baloon.pos[1]),current_baloon.target)[1]
-            print(current_baloon.path)
         if nb_tour!=0:
             current_baloon.layer += current_baloon.path[0]
             current_baloon.total_path.append(current_baloon.path.pop(0))
@@ -54,4 +57,5 @@ def strategie(game: Game) -> list[list[int]]:
     liste_instructe=[]
     for i in game.list_baloon:
         liste_instructe.append(i.total_path)
+    print(liste_instructe)
     return liste_instructe
