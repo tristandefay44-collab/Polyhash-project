@@ -126,5 +126,4 @@ class Graph:
             pre = preced[current]
             result.insert(0, current[1] - pre[1])
             current = pre
-        print(result, start[1])
         return result

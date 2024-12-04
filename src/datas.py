@@ -65,15 +65,14 @@ class Baloon:
         target: tuple[int, int],
         layer: int,
         weight: int,
-        path: list[int] = [],
-        total_path: list[int] = [],
     ) -> None:
         self.pos = pos
         self.target = target
         self.layer = layer
         self.weight = weight
-        self.path = path
-        self.total_path = total_path
+        self.path = []
+        self.total_path = []
+        self.alive = True
 
     def __str__(self) -> str:
         return str(self.pos) + " y=" + str(self.layer)
@@ -159,7 +158,7 @@ class Game:
         return target_by_weight
 
     def push_baloons(self):
-        for baloon in self.list_baloon:
+        for baloon in filter(lambda b: b.alive, self.list_baloon):
             try:
                 wind = self.board.wind_for_coords(
                     baloon.pos[0], baloon.layer, baloon.pos[1]
@@ -170,3 +169,4 @@ class Game:
                 )
             except IndexError:
                 print("A baloon died")
+                baloon.alive = False
