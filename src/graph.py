@@ -4,7 +4,6 @@ from src.datas import Board
 
 class Graph:
     vertices: list[tuple[int, int, int]] = []  # alors, ça veut dire sommets
-    edges: list[tuple[tuple[int, int, int], tuple[int, int, int]]] = []
     dict_edges: dict[tuple[int, int, int], set[tuple[int, int, int]]] = {}
 
     def __init__(self, board: Board):
@@ -14,14 +13,18 @@ class Graph:
                     self.vertices.append((x, y, z))
                     wind = board.wind_for_coords(x, y, z)
                     dest = (x + wind[0], y, (z + wind[1]) % board.width)
-                    if board.coordinates_on_board(dest[0], dest[2]):
-                        for i in [-1, 0, 1]:
-                            if y + i >= 0 and y + i < board.n_layers:
-                                self.edges.append(((x, y + i, z), dest))
+                    for i in [-1, 0, 1]:
+                        if y + i >= 0 and y + i < board.n_layers:
+                            if board.coordinates_on_board(dest[0], dest[2]):
                                 try:
                                     self.dict_edges[(x, y + i, z)].add(dest)
                                 except Exception:
                                     self.dict_edges[(x, y + i, z)] = {dest}
+                            else:
+                                try:
+                                    _ = self.dict_edges[(x, y + i, z)]
+                                except Exception:
+                                    self.dict_edges[(x, y + i, z)] = set()
 
     def is_connexe(self):
         visited = [self.edges[0][0], self.edges[0][1]]
@@ -77,8 +80,7 @@ class Graph:
                 for j in range(len(neighbours)):
                     if self.can_be_joined(start=neighbours[j], target=target):
                         dist_point_target = sqrt(
-                            (neighbours[j][0] - xt) ** 2
-                            + (neighbours[j][2] - zt) ** 2
+                            (neighbours[j][0] - xt) ** 2 + (neighbours[j][2] - zt) ** 2
                         )
                         distance_neighbour_target.append(dist_point_target)
                 next_dist = min(distance_neighbour_target)
