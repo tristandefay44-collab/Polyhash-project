@@ -57,24 +57,27 @@ class Board:
     def path_from_a_to_b(self, xa: int, ya: int, za: int, xb: int, zb: int):
         pass
 
+
 class Baloon:
     def __init__(
         self,
         pos: list[int, int],
-        target: tuple[int,int],
+        target: tuple[int, int],
         layer: int,
         weight: int,
         path: list[int] = [],
         total_path: list[int] = [],
-    )-> None:
-        self.pos=pos 
-        self.target=target
-        self.layer=layer
-        self.weight =weight
-        self.path=path
-        self.total_path=total_path
+    ) -> None:
+        self.pos = pos
+        self.target = target
+        self.layer = layer
+        self.weight = weight
+        self.path = path
+        self.total_path = total_path
+
+
 class Game:
-    list_baloon : list[Baloon]
+    list_baloon: list[Baloon]
     turn_count: int
     ballon_radius: int
 
@@ -88,12 +91,11 @@ class Game:
         turn_count: int,
         ballon_radius: int,
         n_ballons: int,
-        list_baloon : list[Baloon],
     ) -> None:
         self.turn_count = turn_count
         self.ballon_radius = ballon_radius
         self.n_ballons = n_ballons
-        self.list_baloon=[]
+        self.list_baloon = []
         self.board = Board(layers, start, targets)
 
     def a_in_range_b(self, xa: int, za: int, xb: int, zb: int):
@@ -116,33 +118,46 @@ class Game:
         return s
 
     def weight_board(self):
-        total_grid=[]
+        total_grid = []
         for x in range(self.board.height):
-            line=[]
+            line = []
             for z in range(self.board.width):
-                line.append(self.weight(x,z))
+                line.append(self.weight(x, z))
             total_grid.append(line)
         return total_grid
-    
+
     def weight_board_with_bloon(self):
-        if self.list_baloon==[]:
+        if self.list_baloon == []:
             return None
-        board=self.weight_board().copy()
-        for baloon in self.list_baloon :
-            for x in range(self.ballon_radius) :
+        board = self.weight_board().copy()
+        for baloon in self.list_baloon:
+            for x in range(self.ballon_radius):
                 for z in range(self.ballon_radius):
-                    if self.a_in_range_b(self, baloon.pos[0], baloon.pos[1], baloon.pos[0]-x, baloon.pos[1]-z):
-                        board[baloon.pos[0]-x][baloon.pos[1]-z]=0
+                    if self.a_in_range_b(
+                        self,
+                        baloon.pos[0],
+                        baloon.pos[1],
+                        baloon.pos[0] - x,
+                        baloon.pos[1] - z,
+                    ):
+                        board[baloon.pos[0] - x][baloon.pos[1] - z] = 0
         return board
 
     def weight_list(self):
         total_grid = self.weight_board()
-        target_by_weight={}
+        target_by_weight = {}
         for i_x, x in enumerate(total_grid):
             for i_z, z in enumerate(x):
-                if z!=0:
+                if z != 0:
                     if target_by_weight.get(z) is not None:
-                        target_by_weight[z].append((i_x,i_z))
+                        target_by_weight[z].append((i_x, i_z))
                     else:
-                        target_by_weight[z]=[(i_x,i_z)]
+                        target_by_weight[z] = [(i_x, i_z)]
         return target_by_weight
+
+    def push_baloons(self):
+        for baloon in self.list_baloon:
+            wind = self.board.wind_for_coords(
+                baloon.pos[0], baloon.layer, baloon.pos[1]
+            )
+            baloon.pos = (baloon.pos[0] + wind[0], baloon.pos[1] + wind[1])
