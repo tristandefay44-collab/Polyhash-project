@@ -41,14 +41,14 @@ class Graph:
             waiting_room = []
         return visited == self.vertices
 
-    def can_be_joined(self, start: tuple[int, int, int], target: tuple[int, int, int]):
+    def can_be_joined(self, start: tuple[int, int, int], target: tuple[int, int]):
         visited = [start]
         waiting_room = [start]
         while True:
             if waiting_room == []:
                 return False
             sommet = waiting_room.pop(0)
-            if sommet == target:
+            if sommet[0] == target[0] and sommet[2] == target[1]:
                 return True
             visited.append(sommet)
             for neighbourgh in self.dict_edges[sommet]:
@@ -59,9 +59,8 @@ class Graph:
                 break
         return False
 
-    def path(self, start: tuple[int, int, int], target: tuple[int, int, int]):
+    def path(self, start: tuple[int, int, int], target: tuple[int, int]):
         xt = target[0]
-        yt = target[1]
         zt = target[2]
         pathing = [start]
         movement = []
@@ -71,25 +70,21 @@ class Graph:
             x = start[0]
             y = start[1]
             z = start[2]
-            while (x, y, z) != (xt, yt, zt):
+            while (x, z) != (xt, zt):
                 distance_neighbour_target = []
-                dist_point_target = sqrt((x - xt) ** 2 + (y - yt) ** 2 + (z - zt) ** 2)
+                dist_point_target = sqrt((x - xt) ** 2 + (z - zt) ** 2)
                 neighbours = list(self.dict_edges[(x, y, z)])
                 for j in range(len(neighbours)):
                     if self.can_be_joined(start=neighbours[j], target=target):
                         dist_point_target = sqrt(
                             (neighbours[j][0] - xt) ** 2
-                            + (neighbours[j][1] - yt) ** 2
                             + (neighbours[j][2] - zt) ** 2
                         )
                         distance_neighbour_target.append(dist_point_target)
                 next_dist = min(distance_neighbour_target)
                 for i in range(len(distance_neighbour_target)):
                     if distance_neighbour_target[i] == next_dist:
-                        if (x, y, z) != (xt, yt, zt):
-                            pathing.append(neighbours[i])
-                        else:
-                            pathing.append(neighbours[i][0],neighbours[i][2])
+                        pathing.append(neighbours[i])
                         movement.append(y - neighbours[i][1])
                         x = neighbours[i][0]
                         y = neighbours[i][1]
