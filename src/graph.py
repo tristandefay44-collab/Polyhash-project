@@ -61,7 +61,7 @@ class Graph:
 
     def path(self, start: tuple[int, int, int], target: tuple[int, int]):
         xt = target[0]
-        zt = target[2]
+        zt = target[1]
         pathing = [start]
         movement = []
         if not self.can_be_joined(start, target):
