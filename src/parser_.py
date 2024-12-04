@@ -18,10 +18,6 @@ def parse_input_file(file: str) -> Game:
     targets = []
     for i in range(n_targets):
         targets.append(tuple(map(int, lines[3 + i].split(" "))))
-    # create the list of baloons
-    list_baloon = []
-    for nomber in range(n_ballons):
-        list_baloon.append(Baloon(start, (0, 0), -1))
     # read board
     layers = []
     for i_layer in range(n_layers):
@@ -32,9 +28,7 @@ def parse_input_file(file: str) -> Game:
             )
         layers.append(rows)
 
-    return Game(
-        layers, start, targets, turn_count, ballon_radius, n_ballons, list_baloon
-    )
+    return Game(layers, start, targets, turn_count, ballon_radius, n_ballons)
 
 
 def parse_row(line: str, n_colls: int) -> list[tuple[int, int]]:
