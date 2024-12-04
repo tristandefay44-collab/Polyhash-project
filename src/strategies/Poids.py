@@ -28,19 +28,21 @@ def strategie(game: Game) -> list[list[int]]:
             target_tmp=current_baloon.target
             current_baloon.target=first_target
             current_baloon.weight=first_weight
+
             if map_weight.has_key(weight_tmp):
                 map_weight[weight_tmp].append(target_tmp)
             else :
                 map_weight[weight_tmp]=first_target
+            
             current_baloon.path=graph.path((current_baloon.pos[0],current_baloon.layer,current_baloon[1]),current_baloon.target)[1]
-        else:
-            current_baloon.layer += current_baloon.path[0]
-            current_baloon.total_path.append(current_baloon.path.pop(0))
+        
+        current_baloon.layer += current_baloon.path[0]
+        current_baloon.total_path.append(current_baloon.path.pop(0))
         
         index+=1
         if index==game.n_ballons+1:
             nb_tour+=1 
-            push_ballon(game)
+            game.push_ballon()
             index=0
     
     return game.list_baloon
