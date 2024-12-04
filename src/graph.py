@@ -78,7 +78,7 @@ class Graph:
                 dist_point_target = sqrt((x - xt) ** 2 + (z - zt) ** 2)
                 neighbours = list(self.dict_edges[(x, y, z)])
                 for j in range(len(neighbours)):
-                    if self.can_be_joined(start=neighbours[j], target=target):
+                    if self.can_be_joined(start=neighbours[j], target=target) and self.dict_edges[neighbours[j]]!=[]:
                         dist_point_target = sqrt(
                             (neighbours[j][0] - xt) ** 2 + (neighbours[j][2] - zt) ** 2
                         )
