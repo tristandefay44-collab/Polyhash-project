@@ -63,10 +63,12 @@ class Baloon:
         pos: tuple[int, int],
         target: tuple[int,int],
         layer: int,
+        weight: int,
     )-> None:
         self.pos=pos 
         self.target=target
         self.layer=layer
+        self.weight =weight
 class Game:
     list_baloon : list[Baloon]
     turn_count: int
