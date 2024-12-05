@@ -23,20 +23,21 @@ def get_target_and_path(
     weight = get_max_weigth(weight_dict)
 
     # Get a target and its path
-    i = 0
+    i = -1
     path = None
     target: tuple[int, int, int] = (0, 0, 0)
     while path == None or len(path) == 0:
+        i += 1
         target = weight_dict[weight][i]
         path = graph.path2(
             current_pos,
             target,
         )
-        i += 1
-        if i == len(weight_dict[weight]):
+        if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 0):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
-
+    print(f"Weight selected: {weight} | Point selected: {weight_dict[weight][i]}")
+    print(f"Path selected: {path}")
     weight_dict[weight].pop(i)
     return weight, target, path
 
@@ -108,10 +109,11 @@ def strategie(game: Game) -> list[list[int]]:
                 current_baloon.layer += current_baloon.path[0]
                 current_baloon.total_path.append(current_baloon.path.pop(0))
         else:
-            current_baloon.total_path.append(0)
+            pass
+            # print(f"Baloon is dead at turn {nb_tour}")
+            # current_baloon.total_path.append(0)
         index += 1
         if index == game.n_ballons:
-            print(nb_tour)
             nb_tour += 1
             """print(game.list_baloon[0])
             print(game.list_baloon[0].target)
@@ -121,5 +123,5 @@ def strategie(game: Game) -> list[list[int]]:
     liste_instructe = []
     for i in game.list_baloon:
         liste_instructe.append(i.total_path)
-    print(liste_instructe)
+    print(f"Instructions: {liste_instructe}")
     return liste_instructe
