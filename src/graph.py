@@ -100,6 +100,8 @@ class Graph:
     """
 
     def path(self, start: tuple[int, int, int], target: tuple[int, int]):
+        if not self.can_be_joined(start, target):
+            return []
         x_prime = set()
         dist = {start: 0}
         for vert in self.vertices:

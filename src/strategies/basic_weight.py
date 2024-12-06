@@ -29,7 +29,7 @@ def get_target_and_path(
     while path == None or len(path) == 0:
         i += 1
         target = weight_dict[weight][i]
-        path = graph.path2(
+        path = graph.path(
             current_pos,
             target,
         )
