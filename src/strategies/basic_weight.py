@@ -111,7 +111,7 @@ def strategie(game: Game) -> list[list[int]]:
             # print(f"Baloon is dead at turn {nb_tour}")
             # current_baloon.total_path.append(0)
         index += 1
-        if index == game.n_ballons:
+        if index == game.n_baloons:
             nb_tour += 1
             """print(game.list_baloon[0])
             print(game.list_baloon[0].target)

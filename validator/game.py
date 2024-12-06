@@ -15,17 +15,17 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
             baloon.layer += actions[turn][i]
 
             if show_grid:
-                _display_turn_for_ballon(game.board, i, baloon)
+                _display_turn_for_baloon(game.board, i, baloon)
 
         game.push_baloons()
 
         for target in game.board.targets:
             if any(
-                ballon != None
+                baloon != None
                 and game.a_in_range_b(
-                    ballon.pos[0], ballon.pos[1], target[0], target[1]
+                    baloon.pos[0], baloon.pos[1], target[0], target[1]
                 )
-                for ballon in game.list_baloon
+                for baloon in game.list_baloon
             ):
                 points += 1
                 if show_grid:
@@ -34,11 +34,11 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
     return points, time() - start
 
 
-def _display_turn_for_ballon(board: Board, ballon_id: int, ballon: Baloon | None):
+def _display_turn_for_baloon(board: Board, baloon_id: int, baloon: Baloon | None):
     # printing targets and start
-    if not ballon.alive:
+    if not baloon.alive:
         return
-    print(f"====== Ballon {ballon_id} ======")
+    print(f"====== baloon {baloon_id} ======")
     for i_row in range(board.height):
         text = ""
         for i_col in range(board.width):
@@ -51,11 +51,11 @@ def _display_turn_for_ballon(board: Board, ballon_id: int, ballon: Baloon | None
                 text += "T"
             else:
                 text += " "
-            if (i_row, i_col) == ballon.pos:
+            if (i_row, i_col) == baloon.pos:
                 text += "B"
             else:
                 text += " "
             text += "]"
         print(text)
 
-    print(f"Ballon {ballon_id}, pos {ballon.pos}, y = {ballon.layer}")
+    print(f"baloon {baloon_id}, pos {baloon.pos}, y = {baloon.layer}")
