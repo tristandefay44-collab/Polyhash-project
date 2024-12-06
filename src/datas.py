@@ -97,7 +97,7 @@ class Game:
         self.turn_count = turn_count
         self.ballon_radius = ballon_radius
         self.n_ballons = n_ballons
-        self.list_baloon = []
+        self.list_baloon = [Baloon(start, start, -1, 0) for _ in range(n_ballons)]
         self.board = Board(layers, start, targets)
 
     def a_in_range_b(self, xa: int, za: int, xb: int, zb: int):

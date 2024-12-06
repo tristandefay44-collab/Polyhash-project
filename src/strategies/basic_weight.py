@@ -49,8 +49,6 @@ def strategie(game: Game) -> list[list[int]]:
         sorted(game.weight_list().copy().items(), key=lambda t: t[0], reverse=True)
     )
     graph = Graph(game.board)
-    for _ in range(game.n_ballons):
-        game.list_baloon.append(Baloon(game.board.start, game.board.start, -1, 0))
 
     while nb_tour < game.turn_count:
         current_baloon = game.list_baloon[index]
