@@ -27,24 +27,6 @@ class Graph:
                                 except Exception:
                                     self.neighbours_of[(x, y + i, z)] = set()
 
-    def is_connexe(self):
-        visited = [self.edges[0][0], self.edges[0][1]]
-        waiting_room = []
-        edges = self.edges
-        while True:
-            change = False
-            for j in edges:
-                if j[0] in visited and j[1] not in visited:
-                    visited.append(j[1])
-                    change = True
-                elif j[1] not in visited and j[0] not in visited:
-                    waiting_room.append(j)
-            if not change:
-                break
-            edges = waiting_room
-            waiting_room = []
-        return visited == self.vertices
-
     def can_be_joined(self, start: tuple[int, int, int], target: tuple[int, int]):
         visited = [start]
         waiting_room = [start]
@@ -100,8 +82,6 @@ class Graph:
     """
 
     def path(self, start: tuple[int, int, int], target: tuple[int, int]):
-        if not self.can_be_joined(start, target):
-            return []
         x_prime = set()
         dist = {start: 0}
         for vert in self.vertices:
@@ -126,8 +106,11 @@ class Graph:
                         current = x
                         min_dist = dist[x]
         result = []
+        path = []
         while current != start:
             pre = preced[current]
             result.insert(0, current[1] - pre[1])
+            path.append(current)
             current = pre
+        print(path)
         return result
