@@ -5,7 +5,7 @@ from src.datas import Board
 
 class Graph:
     vertices: list[tuple[int, int, int]] = []  # alors, ça veut dire sommets
-    dict_edges: dict[tuple[int, int, int], set[tuple[int, int, int]]] = {}
+    neighbours_of: dict[tuple[int, int, int], set[tuple[int, int, int]]] = {}
 
     def __init__(self, board: Board):
         for x in range(board.height):
@@ -18,14 +18,14 @@ class Graph:
                         if y + i >= 0 and y + i < board.n_layers:
                             if board.coordinates_on_board(dest[0], dest[2]):
                                 try:
-                                    self.dict_edges[(x, y + i, z)].add(dest)
+                                    self.neighbours_of[(x, y + i, z)].add(dest)
                                 except Exception:
-                                    self.dict_edges[(x, y + i, z)] = {dest}
+                                    self.neighbours_of[(x, y + i, z)] = {dest}
                             else:
                                 try:
-                                    _ = self.dict_edges[(x, y + i, z)]
+                                    _ = self.neighbours_of[(x, y + i, z)]
                                 except Exception:
-                                    self.dict_edges[(x, y + i, z)] = set()
+                                    self.neighbours_of[(x, y + i, z)] = set()
 
     def is_connexe(self):
         visited = [self.edges[0][0], self.edges[0][1]]
@@ -55,7 +55,7 @@ class Graph:
             if sommet[0] == target[0] and sommet[2] == target[1]:
                 return True
             visited.append(sommet)
-            for neighbourgh in self.dict_edges[sommet]:
+            for neighbourgh in self.neighbours_of[sommet]:
                 if neighbourgh not in visited:
                     waiting_room.append(neighbourgh)
                     change = True
@@ -63,6 +63,7 @@ class Graph:
                 break
         return False
 
+    """
     def path(self, start: tuple[int, int, int], target: tuple[int, int]):
         xt = target[0]
         zt = target[1]
@@ -77,11 +78,11 @@ class Graph:
             while (x, z) != (xt, zt):
                 distance_neighbour_target = []
                 dist_point_target = sqrt((x - xt) ** 2 + (z - zt) ** 2)
-                neighbours = list(self.dict_edges[(x, y, z)])
+                neighbours = list(self.neighbours_of[(x, y, z)])
                 for j in range(len(neighbours)):
                     if (
                         self.can_be_joined(start=neighbours[j], target=target)
-                        and self.dict_edges[neighbours[j]] != []
+                        and self.neighbours_of[neighbours[j]] != []
                     ):
                         dist_point_target = sqrt(
                             (neighbours[j][0] - xt) ** 2 + (neighbours[j][2] - zt) ** 2
@@ -96,8 +97,9 @@ class Graph:
                         y = neighbours[i][1]
                         z = neighbours[i][2]
         return pathing, movement
+    """
 
-    def path2(self, start: tuple[int, int, int], target: tuple[int, int]):
+    def path(self, start: tuple[int, int, int], target: tuple[int, int]):
         x_prime = set()
         dist = {start: 0}
         for vert in self.vertices:
@@ -109,7 +111,7 @@ class Graph:
 
         while (current[0], current[2]) != target:
             x_prime.add(current)
-            for x in self.dict_edges[current]:
+            for x in self.neighbours_of[current]:
                 if x not in x_prime:
                     if dist[current] + 1 < dist[x]:
                         dist[x] = dist[current] + 1

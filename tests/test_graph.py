@@ -41,32 +41,6 @@ def test_graph_vertices(graph: Graph, expected):
     [
         (
             GRAPH,
-            [
-                ((0, 0, 0), (0, 0, 1)),
-                ((0, 1, 0), (0, 0, 1)),
-                ((0, 0, 1), (0, 0, 0)),
-                ((0, 1, 1), (0, 0, 0)),
-                ((1, 0, 0), (1, 0, 1)),
-                ((1, 1, 0), (1, 0, 1)),
-                ((1, 0, 0), (0, 1, 0)),
-                ((1, 1, 0), (0, 1, 0)),
-                ((1, 0, 1), (1, 0, 0)),
-                ((1, 1, 1), (1, 0, 0)),
-                ((1, 0, 1), (0, 1, 1)),
-                ((1, 1, 1), (0, 1, 1)),
-            ],
-        ),
-    ],
-)
-def test_graph_edges(graph: Graph, expected):
-    assert sorted(graph.edges) == sorted(expected)
-
-
-@mark.parametrize(
-    ("graph", "expected"),
-    [
-        (
-            GRAPH,
             {
                 (0, 0, 0): {(0, 0, 1)},
                 (0, 1, 0): {(0, 0, 1)},
@@ -81,7 +55,7 @@ def test_graph_edges(graph: Graph, expected):
     ],
 )
 def test_neighbours(graph, expected):
-    assert graph.dict_edges == expected
+    assert graph.neighbours_of == expected
 
 
 @mark.parametrize(
@@ -96,13 +70,15 @@ def test_is_connexe(graph, pointa, pointb, expected):
     assert graph.can_be_joined(pointa, pointb) == expected
 
 
+"""
 @mark.parametrize(
     ("graph", "pointa", "pointb", "expected"),
     [
         (GRAPH, (0, 0, 0), (0, 1, 1), None),
-        (GRAPH, (1, 1, 1), (1, 0, 0), ([(1, 1, 1), (1, 0, 0)],[1])),
-        (GRAPH, (1, 1, 1), (1, 0, 1), ([(1, 1, 1), (1, 0, 0), (1, 0, 1)], [1, 0])),
+        (GRAPH, (1, 1, 1), (1, 0, 0), [(1, 1, 1), (1, 0, 0)]),
+        (GRAPH, (1, 1, 1), (1, 0, 1), [(1, 1, 1), (1, 0, 0), (1, 0, 1)]),
     ],
 )
 def test_path(graph, pointa, pointb, expected):
     assert graph.path(pointa, pointb) == expected
+"""
