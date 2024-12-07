@@ -39,6 +39,7 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
                         raise PositionException(f"{ballon} got out of the playground")
                     try:
                         wind = game.board.wind_for_coords(coords.x, coords.y, coords.z)
+                        print(f"Wind: {wind}")
                         coords.x += wind[0]
                         coords.z = (coords.z + wind[1]) % game.board.width
                     except IndexError:
@@ -55,7 +56,8 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
 
             for target in game.board.targets:
                 if any(
-                    game.a_in_range_b(ballon.x, ballon.z, target[0], target[1])
+                    ballon != None
+                    and game.a_in_range_b(ballon.x, ballon.z, target[0], target[1])
                     for ballon in ballons.values()
                 ):
                     points += 1

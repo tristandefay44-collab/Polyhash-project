@@ -1,10 +1,10 @@
 from math import sqrt
+import math
 from src.datas import Board
 
 
 class Graph:
     vertices: list[tuple[int, int, int]] = []  # alors, ça veut dire sommets
-    edges: list[tuple[tuple[int, int, int], tuple[int, int, int]]] = []
     dict_edges: dict[tuple[int, int, int], set[tuple[int, int, int]]] = {}
 
     def __init__(self, board: Board):
@@ -14,14 +14,18 @@ class Graph:
                     self.vertices.append((x, y, z))
                     wind = board.wind_for_coords(x, y, z)
                     dest = (x + wind[0], y, (z + wind[1]) % board.width)
-                    if board.coordinates_on_board(dest[0], dest[2]):
-                        for i in [-1, 0, 1]:
-                            if y + i >= 0 and y + i < board.n_layers:
-                                self.edges.append(((x, y + i, z), dest))
+                    for i in [-1, 0, 1]:
+                        if y + i >= 0 and y + i < board.n_layers:
+                            if board.coordinates_on_board(dest[0], dest[2]):
                                 try:
                                     self.dict_edges[(x, y + i, z)].add(dest)
                                 except Exception:
                                     self.dict_edges[(x, y + i, z)] = {dest}
+                            else:
+                                try:
+                                    _ = self.dict_edges[(x, y + i, z)]
+                                except Exception:
+                                    self.dict_edges[(x, y + i, z)] = set()
 
     def is_connexe(self):
         visited = [self.edges[0][0], self.edges[0][1]]
@@ -41,14 +45,14 @@ class Graph:
             waiting_room = []
         return visited == self.vertices
 
-    def can_be_joined(self, start: tuple[int, int, int], target: tuple[int, int, int]):
+    def can_be_joined(self, start: tuple[int, int, int], target: tuple[int, int]):
         visited = [start]
         waiting_room = [start]
         while True:
             if waiting_room == []:
                 return False
             sommet = waiting_room.pop(0)
-            if sommet == target:
+            if sommet[0] == target[0] and sommet[2] == target[1]:
                 return True
             visited.append(sommet)
             for neighbourgh in self.dict_edges[sommet]:
@@ -59,10 +63,9 @@ class Graph:
                 break
         return False
 
-    def path(self, start: tuple[int, int, int], target: tuple[int, int, int]):
+    def path(self, start: tuple[int, int, int], target: tuple[int, int]):
         xt = target[0]
-        yt = target[1]
-        zt = target[2]
+        zt = target[1]
         pathing = [start]
         movement = []
         if not self.can_be_joined(start, target):
@@ -71,24 +74,56 @@ class Graph:
             x = start[0]
             y = start[1]
             z = start[2]
-            while (x, y, z) != (xt, yt, zt):
+            while (x, z) != (xt, zt):
                 distance_neighbour_target = []
-                dist_point_target = sqrt((x - xt) ** 2 + (y - yt) ** 2 + (z - zt) ** 2)
+                dist_point_target = sqrt((x - xt) ** 2 + (z - zt) ** 2)
                 neighbours = list(self.dict_edges[(x, y, z)])
                 for j in range(len(neighbours)):
-                    if self.can_be_joined(start=neighbours[j], target=target):
+                    if (
+                        self.can_be_joined(start=neighbours[j], target=target)
+                        and self.dict_edges[neighbours[j]] != []
+                    ):
                         dist_point_target = sqrt(
-                            (neighbours[j][0] - xt) ** 2
-                            + (neighbours[j][1] - yt) ** 2
-                            + (neighbours[j][2] - zt) ** 2
+                            (neighbours[j][0] - xt) ** 2 + (neighbours[j][2] - zt) ** 2
                         )
                         distance_neighbour_target.append(dist_point_target)
                 next_dist = min(distance_neighbour_target)
                 for i in range(len(distance_neighbour_target)):
                     if distance_neighbour_target[i] == next_dist:
                         pathing.append(neighbours[i])
-                        movement.append(y - neighbours[i][1])
+                        movement.append(neighbours[i][1] - y)
                         x = neighbours[i][0]
                         y = neighbours[i][1]
                         z = neighbours[i][2]
         return pathing, movement
+
+    def path2(self, start: tuple[int, int, int], target: tuple[int, int]):
+        x_prime = set()
+        dist = {start: 0}
+        for vert in self.vertices:
+            if vert != start:
+                dist[vert] = math.inf
+
+        current = start
+        preced = {}
+
+        while (current[0], current[2]) != target:
+            x_prime.add(current)
+            for x in self.dict_edges[current]:
+                if x not in x_prime:
+                    if dist[current] + 1 < dist[x]:
+                        dist[x] = dist[current] + 1
+                        preced[x] = current
+
+            min_dist = math.inf
+            for x in self.vertices:
+                if x not in x_prime:
+                    if dist[x] < min_dist:
+                        current = x
+                        min_dist = dist[x]
+        result = []
+        while current != start:
+            pre = preced[current]
+            result.insert(0, current[1] - pre[1])
+            current = pre
+        return result
