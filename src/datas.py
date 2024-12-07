@@ -57,6 +57,15 @@ class Board:
     def path_from_a_to_b(self, xa: int, ya: int, za: int, xb: int, zb: int):
         pass
 
+    def nearest(self, coordonees: list[tuple[int, int]], baloon: tuple[int, int]):
+        dmin = 100000
+        best = -1
+        for i in range(len(coordonees)):
+            if (sqrt((coordonees[i][0]-baloon[0])**2+(coordonees[i][1]-baloon[1])**2))< dmin:
+                dmin = (sqrt((coordonees[i][0]-baloon[0])**2+(coordonees[i][1]-baloon[1])**2))
+                best = i
+        return coordonees[best]
+
 class Baloon:
     def __init__(
         self,
@@ -80,7 +89,7 @@ class Baloon:
 class Game:
     list_baloon: list[Baloon]
     turn_count: int
-    ballon_radius: int
+    baloon_radius: int
 
     board: Board
 
@@ -90,13 +99,13 @@ class Game:
         start: tuple[int, int],
         targets: list[tuple[int, int]],
         turn_count: int,
-        ballon_radius: int,
-        n_ballons: int,
+        baloon_radius: int,
+        n_baloons: int,
     ) -> None:
         self.turn_count = turn_count
-        self.ballon_radius = ballon_radius
-        self.n_ballons = n_ballons
-        self.list_baloon = []
+        self.baloon_radius = baloon_radius
+        self.n_baloons = n_baloons
+        self.list_baloon = [Baloon(start, start, -1, 0) for _ in range(n_baloons)]
         self.board = Board(layers, start, targets)
 
     def a_in_range_b(self, xa: int, za: int, xb: int, zb: int):
@@ -107,8 +116,8 @@ class Game:
             distance_east_west = (xa - xb) ** 2 + (zb - self.board.width - za) ** 2
 
         return (
-            distance_normal <= self.ballon_radius**2
-            or distance_east_west <= self.ballon_radius**2
+            distance_normal <= self.baloon_radius**2
+            or distance_east_west <= self.baloon_radius**2
         )
 
     def weight(self, x: int, z: int) -> int:
@@ -132,8 +141,8 @@ class Game:
             return None
         board = self.weight_board().copy()
         for baloon in self.list_baloon:
-            for x in range(self.ballon_radius):
-                for z in range(self.ballon_radius):
+            for x in range(self.baloon_radius):
+                for z in range(self.baloon_radius):
                     if self.a_in_range_b(
                         self,
                         baloon.pos[0],

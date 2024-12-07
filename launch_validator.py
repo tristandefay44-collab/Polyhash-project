@@ -32,8 +32,7 @@ def start():
     score, time = play(game, actions, show_grid, step_by_step)
 
     if export:
-        with open("outputs/stats/run", "w") as f:
-            f.write(f"Time passed: {time}\nScore: {score}")
+        print(f"Time passed: {time}\nScore: {score}")
 
 
 if __name__ == "__main__":
