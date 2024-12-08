@@ -2,6 +2,7 @@ from openpyxl import load_workbook
 from openpyxl import Workbook
 from openpyxl.styles import PatternFill
 from src.datas import Game
+import tkinter as tk
 
 def rgb_to_hex(rgb):
     return '{:02X}{:02X}{:02X}'.format(int(rgb[0]), int(rgb[1]), int(rgb[2]))
@@ -52,3 +53,37 @@ def start_creation(game,sheet):
     cell = sheet.cell(start_coos[0]+1,start_coos[1]+1,value="S")
     cell.fill = PatternFill(start_color="000000", end_color="000000", fill_type="solid")
     return sheet
+
+def visu_creation(game:Game):
+    fenetre= tk.Tk()
+    fenetre.title("Affichage carte")
+    weight_board=game.weight_board()
+    weight_liste=game.weight_list()
+    longueur= len(weight_liste.keys())
+    color_gradient = generate_color_gradient(longueur)
+    for row_idx, row in enumerate(weight_board, start=1):
+        for col_idx, value in enumerate(row, start=1):
+            texte=""
+            alive_baloon=0
+            if (row_idx-1,col_idx-1) in game.board.targets:
+                texte+="T"
+            elif (row_idx-1,col_idx-1) == game.board.start:
+                texte+="S"
+            for baloon in game.list_baloon:
+                if baloon.pos==(row_idx-1,col_idx-1):
+                    texte+="B"
+                if baloon.alive:
+                    alive_baloon+=1
+            if alive_baloon==0:
+                fenetre.destroy()
+            if value!=0:
+                label = tk.Label(fenetre, text=texte, bg="#"+str(color_gradient[value-1]), borderwidth=1, relief="solid", width=5, height=2)
+                label.grid(row=row_idx, column=col_idx)
+            else:
+                label = tk.Label(fenetre, text=texte, bg="white", borderwidth=1, relief="solid", width=5, height=2)
+                label.grid(row=row_idx, column=col_idx)
+    def close(event=None):
+        fenetre.destroy()
+    fenetre.bind("<Key>", close)
+    fenetre.mainloop()
+    return fenetre
