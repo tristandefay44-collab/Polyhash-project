@@ -12,7 +12,6 @@ cache:
 
 before_script:
   - python --version ; pip --version # For debugging
-  - sudo apt-get install tk-dev
   - pip install virtualenv
   - virtualenv env
   - source env/bin/activate
