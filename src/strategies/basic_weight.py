@@ -4,6 +4,7 @@ from src.graph import Graph
 from tqdm import trange
 from src.visualisateur import visu_creation
 
+
 def get_max_weigth(
     weight_dict: dict[int, list[tuple[int, int, int]]],
     banned: int = math.inf,
@@ -43,7 +44,7 @@ def get_target_and_path(
     return weight, target, path
 
 
-def strategie(game: Game) -> list[list[int]]:
+def strategie(game: Game, show_visu: bool = False) -> list[list[int]]:
     map_weight = dict(
         sorted(game.weight_list().copy().items(), key=lambda t: t[0], reverse=True)
     )
@@ -99,7 +100,8 @@ def strategie(game: Game) -> list[list[int]]:
                 pass
                 # print(f"Baloon is dead at turn {nb_tour}")
                 # baloon.total_path.append(0)
-        visu_creation(game)
+        if show_visu:
+            visu_creation(game)
         game.push_baloons()
         for i, b in enumerate(game.list_baloon):
             print(i, b)
