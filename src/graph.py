@@ -4,14 +4,13 @@ from src.datas import Board
 
 
 class Graph:
-    vertices: list[tuple[int, int, int]] = []  # alors, ça veut dire sommets
+    vertices: list[tuple[int, int, int]]  # alors, ça veut dire sommets
     neighbours_of: dict[tuple[int, int, int], set[tuple[int, int, int]]] = {}
 
     def __init__(self, board: Board):
         for x in range(board.height):
             for z in range(board.width):
                 for y in range(board.n_layers):
-                    self.vertices.append((x, y, z))
                     wind = board.wind_for_coords(x, y, z)
                     dest = (x + wind[0], y, (z + wind[1]) % board.width)
                     for i in [-1, 0, 1]:
@@ -26,6 +25,11 @@ class Graph:
                                     _ = self.neighbours_of[(x, y + i, z)]
                                 except Exception:
                                     self.neighbours_of[(x, y + i, z)] = set()
+        x, z = board.start[0], board.start[1]
+        wind = board.wind_for_coords(x, 0, z)
+        dest = (x + wind[0], 0, (z + wind[1]) % board.width)
+        self.neighbours_of[x, -1, z] = {dest}
+        self.vertices = self.neighbours_of.keys()
 
     def can_be_joined(self, start: tuple[int, int, int], target: tuple[int, int]):
         visited = [start]

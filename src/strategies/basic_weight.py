@@ -53,11 +53,6 @@ def strategie(game: Game) -> list[list[int]]:
         for baloon in game.list_baloon:
             if baloon.alive:
                 if baloon.target == game.board.start:
-                    # initialisation des cibles des ballons
-                    # Deploy baloon
-                    baloon.layer = 0
-                    baloon.total_path.append(1)
-
                     # Get weight, target and path
                     weight, target, path = get_target_and_path(
                         map_weight,
@@ -98,9 +93,8 @@ def strategie(game: Game) -> list[list[int]]:
                     else:
                         map_weight[weight_tmp] = [target_tmp]
 
-                if turn != 0:
-                    baloon.layer += baloon.path[0]
-                    baloon.total_path.append(baloon.path.pop(0))
+                baloon.layer += baloon.path[0]
+                baloon.total_path.append(baloon.path.pop(0))
             else:
                 pass
                 # print(f"Baloon is dead at turn {nb_tour}")
