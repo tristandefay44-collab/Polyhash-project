@@ -2,7 +2,6 @@ import math
 from src.datas import Game
 from src.graph import Graph
 from tqdm import trange
-from src.visualisateur import visu_creation
 
 
 def get_max_weigth(
@@ -101,6 +100,8 @@ def strategie(game: Game, show_visu: bool = False) -> list[list[int]]:
                 # print(f"Baloon is dead at turn {nb_tour}")
                 # baloon.total_path.append(0)
         if show_visu:
+            from src.visualisateur import visu_creation
+
             visu_creation(game)
         game.push_baloons()
         for i, b in enumerate(game.list_baloon):

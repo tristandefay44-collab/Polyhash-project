@@ -1,7 +1,6 @@
 import argparse
 from src.output import make_output_file
 from src.parser_ import parse_input_file
-from src.visualisateur import excel_creation
 
 from src.strategies.random import strategie as random
 from src.strategies.basic_weight import strategie as basic_weight
@@ -31,6 +30,8 @@ def start():
         game.board.print_board()
         print(game.weight_list())
     if make_excel:
+        from src.visualisateur import excel_creation
+
         print(excel_creation(game, "_" + input_file[9]))
         return
 
