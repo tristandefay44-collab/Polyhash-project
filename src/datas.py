@@ -1,5 +1,9 @@
 from math import sqrt
 
+from tqdm import tqdm
+
+from src.graph import Graph
+
 
 class Board:
     layers: list[list[list[tuple[int, int]]]]
@@ -175,6 +179,33 @@ class Game:
                         target_by_weight[z].append((i_x, i_z))
                     else:
                         target_by_weight[z] = [(i_x, i_z)]
+        return target_by_weight
+
+    def weight_ratioed(
+        self, graph: Graph, start: tuple[int, int, int]
+    ) -> dict[float, (tuple[tuple[int, int], list[int]])]:
+        total_grid = self.weight_board()
+        print(f"Calculating map weight")
+        target_by_weight = {}
+        for i_x, x in enumerate(total_grid):
+            for i_z, z in enumerate(x):
+                if z != 0:
+                    print(i_x, i_z)
+                    can_be_joined = False
+                    for i_y in range(self.board.n_layers):
+                        if graph.can_be_joined(start, (i_x, i_y, i_z)):
+                            can_be_joined = True
+                    if can_be_joined:
+                        print(can_be_joined)
+                        path = graph.path(start, (i_x, i_z))
+                        print(len(path), i_x, i_z, start)
+                        if len(path) != 0:
+                            z = z / len(path)
+                            if target_by_weight.get(z) is not None:
+                                target_by_weight[z].append(((i_x, i_z), path))
+                            else:
+                                target_by_weight[z] = [((i_x, i_z), path)]
+        print(f"Calculated map weight")
         return target_by_weight
 
     def push_baloons(self):

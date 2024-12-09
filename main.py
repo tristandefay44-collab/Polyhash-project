@@ -4,6 +4,7 @@ from src.parser_ import parse_input_file
 
 from src.strategies.random import strategie as random
 from src.strategies.basic_weight import strategie as basic_weight
+from src.strategies.ratio import strategie as ratio
 
 
 def start():
@@ -40,6 +41,8 @@ def start():
             result = random(game)
         case "basic_weight":
             result = basic_weight(game, show_grid)
+        case "ratio":
+            result = ratio(game, show_grid)
         case _:
             result = random(game)
 

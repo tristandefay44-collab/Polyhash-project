@@ -1,13 +1,11 @@
-from math import sqrt
 import math
-from src.datas import Board
 
 
 class Graph:
     vertices: list[tuple[int, int, int]]  # alors, ça veut dire sommets
     neighbours_of: dict[tuple[int, int, int], set[tuple[int, int, int]]] = {}
 
-    def __init__(self, board: Board):
+    def __init__(self, board):
         for x in range(board.height):
             for z in range(board.width):
                 for y in range(board.n_layers):
@@ -109,6 +107,7 @@ class Graph:
                     if dist[x] < min_dist:
                         current = x
                         min_dist = dist[x]
+        print(current, "Found a path to there")
         result = []
         path = []
         while current != start:
@@ -116,5 +115,4 @@ class Graph:
             result.insert(0, current[1] - pre[1])
             path.append(current)
             current = pre
-        print(path)
         return result
