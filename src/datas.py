@@ -1,3 +1,6 @@
+from math import sqrt
+
+
 class Board:
     layers: list[list[list[tuple[int, int]]]]
     start: tuple[int, int]
@@ -61,10 +64,19 @@ class Board:
         dmin = 100000
         best = -1
         for i in range(len(coordonees)):
-            if (sqrt((coordonees[i][0]-baloon[0])**2+(coordonees[i][1]-baloon[1])**2))< dmin:
-                dmin = (sqrt((coordonees[i][0]-baloon[0])**2+(coordonees[i][1]-baloon[1])**2))
+            if (
+                sqrt(
+                    (coordonees[i][0] - baloon[0]) ** 2
+                    + (coordonees[i][1] - baloon[1]) ** 2
+                )
+            ) < dmin:
+                dmin = sqrt(
+                    (coordonees[i][0] - baloon[0]) ** 2
+                    + (coordonees[i][1] - baloon[1]) ** 2
+                )
                 best = i
         return coordonees[best]
+
 
 class Baloon:
     def __init__(
