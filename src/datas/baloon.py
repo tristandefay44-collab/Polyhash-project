@@ -50,8 +50,7 @@ class Baloon:
         self.path.append(action)
 
     def tick(self):
-        if len(self.current_path) != 0:
+        if len(self.current_path) != 0 and self.alive:
             self.control(self.current_path.pop(0))
         else:
             self.path.append(0)
-        print(self.path, self.current_path)

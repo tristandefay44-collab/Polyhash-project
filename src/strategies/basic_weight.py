@@ -26,11 +26,11 @@ def get_target_and_path(
     i = -1
     path = None
     target: FullCoordinates = (0, 0, 0)
-    while path == None or len(path) == 0:
+    while path == None or len(path) == 1:
         i += 1
         target = weight_dict[weight][i]
         path = graph.djikstra(current_pos, target)
-        if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 0):
+        if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
     print(f"Weight selected: {weight} | Point selected: {weight_dict[weight][i]}")
@@ -42,7 +42,7 @@ def get_target_and_path(
 def turn_path_to_actions(path: list[FullCoordinates]) -> list[Action]:
     actions = []
     for i, v in enumerate(path[1:]):
-        actions.append(v[1] - path[i - 1][1])
+        actions.append(v[1] - path[i][1])
     return actions
 
 
@@ -55,11 +55,12 @@ def run(game: Game) -> list[list[Action]]:
     for turn in trange(game.turn_count):
         for baloon in game.baloons:
             if baloon.alive:
-                if baloon.target == baloon.pos:
-                    coords_for_weight[weight_board[baloon.target]] = baloon.target
+                if baloon.target == baloon.pos2d:
+                    print("Got to target")
+                    coords_for_weight[weight_board[baloon.target]].append(baloon.target)
                     baloon.target = None
                 if baloon.target == None:
-                    _, target, path = get_target_and_path(
+                    weight, target, path = get_target_and_path(
                         coords_for_weight, wind_graph, baloon.pos
                     )
 
@@ -67,7 +68,7 @@ def run(game: Game) -> list[list[Action]]:
                     baloon.current_path = turn_path_to_actions(path)
                     baloon.target = target
 
-                baloon.tick()
+            baloon.tick()
 
         game.push_baloons()
     return [b.path for b in game.baloons]

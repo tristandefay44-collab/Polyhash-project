@@ -39,7 +39,6 @@ class WindGraph:
         waiting_room = {start}
 
         while len(waiting_room) > 0:
-            print(waiting_room, visited)
             vertice = waiting_room.pop()
             visited.add(vertice)
             if vertice[0] == target[0] and vertice[2] == target[1]:

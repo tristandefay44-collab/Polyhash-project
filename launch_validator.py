@@ -22,8 +22,9 @@ def start():
 
     print(f"Reading file {input_file}")
     game = parse_input_file(input_file)
+
     print(
-        f"Game created: {len(game.board.layers)}x{len(game.board.layers[0])}x{len(game.board.layers[0][0])} board"
+        f"Game created: {game.board.layers}x{game.board.height}x{game.board.width} board"
     )
     if show_grid:
         game.board.print_board()
