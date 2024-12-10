@@ -167,7 +167,7 @@ class Game:
 
     def weight_list(self):
         total_grid = self.weight_board()
-        target_by_weight = {}
+        target_by_weight = dict()
         for i_x, x in enumerate(total_grid):
             for i_z, z in enumerate(x):
                 if z != 0:

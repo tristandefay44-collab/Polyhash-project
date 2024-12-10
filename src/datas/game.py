@@ -72,7 +72,7 @@ class BaseGame:
     def weight_coords(self, concider_baloon: bool = False):
         board = self.weight_board(concider_baloon)
 
-        pos_by_weight: dict[int, Coordinates] = {}
+        pos_by_weight: dict[int, Coordinates] = dict()
         for pos, value in board:
             if value != 0:
                 if pos_by_weight.get(value) is not None:
