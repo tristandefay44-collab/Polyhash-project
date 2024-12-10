@@ -3,7 +3,7 @@ from src.datas.board import WeightBoard, WindBoard
 from src.datas.types import Coordinates, FullCoordinates, Wind
 
 
-class BaseGame:
+class Game:
     board: WindBoard
     turn_count: int
     radius: int

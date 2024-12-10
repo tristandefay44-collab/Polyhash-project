@@ -47,3 +47,11 @@ class Baloon:
             self.alive = False
             return
         self.pos = (self.pos[0], self.pos[1] + action, self.pos[2])
+        self.path.append(action)
+
+    def tick(self):
+        if len(self.current_path) != 0:
+            self.control(self.current_path.pop(0))
+        else:
+            self.path.append(0)
+        print(self.path, self.current_path)
