@@ -1,5 +1,5 @@
 from random import randint
-from src.datas import Game
+from src.data import Game
 
 
 def strategie(game: Game) -> list[list[int]]:

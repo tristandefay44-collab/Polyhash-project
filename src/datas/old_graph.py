@@ -1,6 +1,6 @@
 from math import sqrt
 import math
-from src.datas import Board
+from src.data import Board
 
 
 class Graph:

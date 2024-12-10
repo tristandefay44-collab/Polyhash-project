@@ -1,6 +1,6 @@
 import math
-from src.datas import Game
-from src.graph import Graph
+from src.data import Game
+from src.datas.old_graph import Graph
 from tqdm import trange
 
 

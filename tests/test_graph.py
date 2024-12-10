@@ -1,6 +1,6 @@
 from pytest import mark
-from src.graph import Graph
-from src.datas import Board
+from src.datas.old_graph import Graph
+from src.data import Board
 
 BOARD = Board(
     [

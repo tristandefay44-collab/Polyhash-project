@@ -1,6 +1,6 @@
 from time import time
 
-from src.datas import Baloon, Board, Game
+from src.data import Baloon, Board, Game
 
 
 def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=False):

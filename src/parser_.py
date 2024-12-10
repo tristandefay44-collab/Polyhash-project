@@ -1,4 +1,4 @@
-from src.datas import Game, Baloon
+from src.data import Game, Baloon
 from src.sanatize import sanatize_line
 
 
