@@ -1,7 +1,7 @@
 from openpyxl import load_workbook
 from openpyxl import Workbook
 from openpyxl.styles import PatternFill
-from src.data import Game
+from src.datas.game import Game
 import tkinter as tk
 
 
@@ -71,19 +71,20 @@ def visu_creation(game: Game):
     fenetre = tk.Tk()
     fenetre.title("Affichage carte")
     weight_board = game.weight_board()
-    weight_liste = game.weight_list()
+    weight_liste = game.weight_coords()
     longueur = len(weight_liste.keys())
     color_gradient = generate_color_gradient(longueur)
-    for row_idx, row in enumerate(weight_board, start=1):
-        for col_idx, value in enumerate(row, start=1):
+    for row_idx in range(weight_board.height):
+        for col_idx in range(weight_board.width):
+            value = weight_board[(row_idx, col_idx)]
             texte = ""
             alive_baloon = 0
-            if (row_idx - 1, col_idx - 1) in game.board.targets:
+            if (row_idx, col_idx) in game.board.targets:
                 texte += "T"
-            elif (row_idx - 1, col_idx - 1) == game.board.start:
+            elif (row_idx, col_idx) == game.board.start:
                 texte += "S"
-            for baloon in game.list_baloon:
-                if baloon.pos == (row_idx - 1, col_idx - 1):
+            for baloon in game.baloons:
+                if baloon.pos2d == (row_idx, col_idx):
                     texte += "B"
                 if baloon.alive:
                     alive_baloon += 1
@@ -99,7 +100,7 @@ def visu_creation(game: Game):
                     width=5,
                     height=2,
                 )
-                label.grid(row=row_idx, column=col_idx)
+                label.grid(row=row_idx + 1, column=col_idx + 1)
             else:
                 label = tk.Label(
                     fenetre,
@@ -110,7 +111,7 @@ def visu_creation(game: Game):
                     width=5,
                     height=2,
                 )
-                label.grid(row=row_idx, column=col_idx)
+                label.grid(row=row_idx + 1, column=col_idx + 1)
 
     def close(event=None):
         fenetre.destroy()

@@ -55,18 +55,26 @@ def run(game: Game) -> list[list[Action]]:
     for turn in trange(game.turn_count):
         for baloon in game.baloons:
             if baloon.alive:
-                if baloon.target == baloon.pos2d:
-                    print("Got to target")
-                    coords_for_weight[weight_board[baloon.target]].append(baloon.target)
-                    baloon.target = None
-                if baloon.target == None:
-                    weight, target, path = get_target_and_path(
-                        coords_for_weight, wind_graph, baloon.pos
-                    )
+                fly = True
+                if baloon.pos[1] == -1:
+                    for b in game.baloons:
+                        if b.pos[1] != -1 and game.in_range(b.pos2d, baloon.pos2d):
+                            fly = False
+                if fly:
+                    if baloon.target == baloon.pos2d:
+                        print("Got to target")
+                        coords_for_weight[weight_board[baloon.target]].append(
+                            baloon.target
+                        )
+                        baloon.target = None
+                    if baloon.target == None:
+                        weight, target, path = get_target_and_path(
+                            coords_for_weight, wind_graph, baloon.pos
+                        )
 
-                    # Set
-                    baloon.current_path = turn_path_to_actions(path)
-                    baloon.target = target
+                        # Set
+                        baloon.current_path = turn_path_to_actions(path)
+                        baloon.target = target
 
             baloon.tick()
 

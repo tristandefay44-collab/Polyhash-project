@@ -56,7 +56,7 @@ class Game:
             for target in targets:
                 add = True
                 for baloon in self.baloons:
-                    if self.in_range(target, baloon):
+                    if baloon.pos[1] != -1 and self.in_range(target, baloon):
                         add = False
                 if add:
                     targets.append(target)
@@ -84,6 +84,6 @@ class Game:
 
     def push_baloons(self):
         for baloon in self.baloons:
-            if baloon.alive:
+            if baloon.alive and baloon.pos[1] != -1:
                 wind = self.board[baloon.pos]
                 baloon.push(wind)
