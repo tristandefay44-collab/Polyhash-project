@@ -49,11 +49,18 @@ class WindGraph:
                         waiting_room.add(neighbour)
         return False
 
+    know_paths: dict[tuple[FullCoordinates, Coordinates], list[FullCoordinates]] = (
+        dict()
+    )
+
     def djikstra(
         self, start: FullCoordinates, end: Coordinates
     ) -> list[FullCoordinates]:
         if not self.can_be_joined(start, end):
             return None
+
+        if self.know_paths.get((start, end)):
+            return self.know_paths[(start, end)]
 
         x_prime = set()
         dist: dict[FullCoordinates, int | float] = dict()
@@ -85,4 +92,6 @@ class WindGraph:
             current = pre
         path.append(current)
         path.reverse()
+
+        self.know_paths[(start, end)] = path
         return path
