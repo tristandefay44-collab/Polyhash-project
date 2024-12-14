@@ -104,8 +104,6 @@ def strategie(game: Game, show_visu: bool = False) -> list[list[int]]:
 
             visu_creation(game)
         game.push_baloons()
-        for i, b in enumerate(game.list_baloon):
-            print(i, b)
 
     liste_instructe = []
     for i in game.list_baloon:

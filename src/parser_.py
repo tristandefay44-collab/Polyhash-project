@@ -1,4 +1,5 @@
 from src.datas.game import Game
+from src.data import Game as oldGame
 from src.sanatize import sanatize_line
 
 
@@ -28,7 +29,9 @@ def parse_input_file(file: str) -> Game:
             )
         layers.append(rows)
 
-    return Game(layers, start, targets, turn_count, baloon_radius, n_baloons)
+    return Game(layers, start, targets, turn_count, baloon_radius, n_baloons), oldGame(
+        layers, start, targets, turn_count, baloon_radius, n_baloons
+    )
 
 
 def parse_row(line: str, n_colls: int) -> list[tuple[int, int]]:

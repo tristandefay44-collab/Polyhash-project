@@ -34,7 +34,7 @@ def get_target_and_path(
             weight = get_max_weigth(weight_dict, weight)
             i = 0
     print(f"Weight selected: {weight} | Point selected: {weight_dict[weight][i]}")
-    print(f"Path selected: {path}")
+    print(f"Path selected: {turn_path_to_actions(path)}")
     weight_dict[weight].pop(i)
     return weight, target, path
 
@@ -46,8 +46,8 @@ def turn_path_to_actions(path: list[FullCoordinates]) -> list[Action]:
     return actions
 
 
-def run(game: Game) -> list[list[Action]]:
-    coords_for_weight = game.weight_coords().copy()
+def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
+    coords_for_weight = game.weight_coords()
     weight_board = game.weight_board()
 
     wind_graph = WindGraph(game.board)
@@ -79,4 +79,11 @@ def run(game: Game) -> list[list[Action]]:
             baloon.tick()
 
         game.push_baloons()
+
+        if show_visu:
+            from src.visualisateur import visu_creation
+
+            visu_creation(game)
+
+    print(f"Instructions: {[b.path for b in game.baloons]}")
     return [b.path for b in game.baloons]

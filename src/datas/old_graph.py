@@ -116,5 +116,4 @@ class Graph:
             result.insert(0, current[1] - pre[1])
             path.append(current)
             current = pre
-        print(path)
         return result
