@@ -17,7 +17,8 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
             baloon.control(actions[turn][i])
 
             if show_grid:
-                _display_turn_for_baloon(game.board, i, baloon)
+                pass
+                # _display_turn_for_baloon(game.board, i, baloon)
 
         game.push_baloons()
 

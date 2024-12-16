@@ -65,13 +65,13 @@ class WeightBoard:
             for y, weight in enumerate(line):
                 self.board[(x, y)] = weight
 
-    def __getitem__(self, pos: FullCoordinates):
+    def __getitem__(self, pos: Coordinates):
         return self.board[pos]
 
-    def __setitem__(self, pos: FullCoordinates, value: Wind):
+    def __setitem__(self, pos: Coordinates, value: Wind):
         self.board[pos] = value
 
-    def is_in_bound(self, pos: FullCoordinates):
+    def is_in_bound(self, pos: Coordinates):
         return (
             pos[0] >= 0 and pos[1] >= 0 and pos[0] < self.height and pos[1] < self.width
         )

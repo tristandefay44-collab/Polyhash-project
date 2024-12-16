@@ -1,12 +1,19 @@
 from math import inf
 from src.datas.types import Coordinates, FullCoordinates
-from src.datas.board import WindBoard
+from src.datas.board import WeightBoard, WindBoard
 
 
 class WindGraph:
     edges: dict[FullCoordinates, set[FullCoordinates]] = dict()
+    weight_board: WeightBoard
+    max_weight: int
 
-    def __init__(self, board: WindBoard):
+    def __init__(self, board: WindBoard, wboard: WeightBoard):
+        self.weight_board = wboard
+        self.max = 0
+        for _, v in self.weight_board:
+            if self.max < v:
+                self.max = v
         for pos, wind in board:
             dest = (pos[0] + wind[0], pos[1], (pos[2] + wind[1]) % board.width)
             for action in (-1, 0, 1):
@@ -34,6 +41,12 @@ class WindGraph:
     def vertices(self) -> set[FullCoordinates]:
         return set(self.edges.keys())
 
+    def weight(
+        self,
+        a: FullCoordinates,
+    ):
+        return self.max - self.weight_board[(a[0], a[1])] + 1
+
     def can_be_joined(self, start: FullCoordinates, target: Coordinates):
         visited = {start}
         waiting_room = {start}
@@ -49,9 +62,9 @@ class WindGraph:
                         waiting_room.add(neighbour)
         return False
 
-    know_paths: dict[tuple[FullCoordinates, Coordinates], list[FullCoordinates]] = (
-        dict()
-    )
+    djikstra_know_paths: dict[
+        tuple[FullCoordinates, Coordinates], list[FullCoordinates]
+    ] = dict()
 
     def djikstra(
         self, start: FullCoordinates, end: Coordinates
@@ -59,8 +72,8 @@ class WindGraph:
         if not self.can_be_joined(start, end):
             return None
 
-        if self.know_paths.get((start, end)):
-            return self.know_paths[(start, end)]
+        if self.djikstra_know_paths.get((start, end)):
+            return self.djikstra_know_paths[(start, end)]
 
         x_prime = set()
         dist: dict[FullCoordinates, int | float] = dict()
@@ -74,8 +87,11 @@ class WindGraph:
             x_prime.add(current)
             for x in self[current]:
                 if x not in x_prime:
-                    if dist[current] + 1 < dist[x]:
-                        dist[x] = dist[current] + 1
+                    d = dist[current] + self.weight(
+                        x
+                    )  # This make the path uses the most weightening path to go to it... it's not good at all
+                    if d < dist[x]:
+                        dist[x] = d
                         preced[x] = current
 
             min_dist = inf
@@ -93,5 +109,8 @@ class WindGraph:
         path.append(current)
         path.reverse()
 
-        self.know_paths[(start, end)] = path
+        self.djikstra_know_paths[(start, end)] = path
         return path
+
+    """def a_star(self, start: FullCoordinates, end: Coordinates
+    ) -> list[FullCoordinates]:"""

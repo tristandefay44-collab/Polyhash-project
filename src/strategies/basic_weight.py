@@ -50,7 +50,7 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     coords_for_weight = game.weight_coords()
     weight_board = game.weight_board()
 
-    wind_graph = WindGraph(game.board)
+    wind_graph = WindGraph(game.board, weight_board)
 
     for turn in trange(game.turn_count):
         for baloon in game.baloons:

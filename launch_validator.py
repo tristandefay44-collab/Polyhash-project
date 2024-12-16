@@ -26,8 +26,6 @@ def start():
     print(
         f"Game created: {game.board.layers}x{game.board.height}x{game.board.width} board"
     )
-    if show_grid:
-        game.board.print_board()
     actions = parse_output_file(output_file)
 
     score, time = play(game, actions, show_grid, step_by_step)
