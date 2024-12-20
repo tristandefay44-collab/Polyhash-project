@@ -66,6 +66,35 @@ class WindGraph:
         tuple[FullCoordinates, Coordinates], list[FullCoordinates]
     ] = dict()
 
+    def dijkstra(
+        self, start: FullCoordinates, end: Coordinates, height: int
+    ) -> list[FullCoordinates]:
+        dist = {node: float("inf") for node in self.vertices}
+        dist[start] = 0
+        queue = [start]
+        backtrace = {start: None}
+        while queue:
+            node = queue.pop(0)
+            for neigh in self[node]:
+                distance = self.distance(node, neigh)
+                if dist[neigh] > dist[node] + distance:
+                    dist[neigh] = dist[node] + distance
+                    queue.append(neigh)
+                    backtrace[neigh] = node
+
+        path = []
+        current = (end[0], 0, end[1])
+        for i in range(height):
+            n = (end[0], i, end[1])
+            if dist[n] < dist[current]:
+                current = n
+        while True:
+            path.append(current)
+            current = backtrace[current]
+            if current is None:
+                break
+        return path[::-1], dist[end]
+
     def djikstra(
         self, start: FullCoordinates, end: Coordinates
     ) -> list[FullCoordinates]:
@@ -87,9 +116,8 @@ class WindGraph:
             x_prime.add(current)
             for x in self[current]:
                 if x not in x_prime:
-                    d = dist[current] + self.weight(
-                        x
-                    )  # This make the path uses the most weightening path to go to it... it's not good at all
+                    d = dist[current] + self.weight(x)
+                    # This make the path uses the most weightening path to go to it... it's not good at all
                     if d < dist[x]:
                         dist[x] = d
                         preced[x] = current
