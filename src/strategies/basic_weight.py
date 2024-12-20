@@ -51,6 +51,7 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     weight_board = game.weight_board()
 
     wind_graph = WindGraph(game.board, weight_board)
+    points = 0
 
     for turn in trange(game.turn_count):
         for baloon in game.baloons:
@@ -80,10 +81,20 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
 
         game.push_baloons()
 
+        for target in game.board.targets:
+            if any(
+                baloon.alive and game.in_range(baloon.pos2d, target)
+                for baloon in game.baloons
+            ):
+                points += 1
+                if show_visu:
+                    print(f"{target} is being provided internet access")
+
         if show_visu:
             from src.visualisateur import visu_creation
 
             visu_creation(game)
 
+    print(f"Score: {points}")
     print(f"Instructions: {[b.path for b in game.baloons]}")
     return [b.path for b in game.baloons]
