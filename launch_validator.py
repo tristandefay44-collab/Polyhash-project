@@ -21,12 +21,11 @@ def start():
     export = args.export
 
     print(f"Reading file {input_file}")
-    game = parse_input_file(input_file)
+    game, ogame = parse_input_file(input_file)
+
     print(
-        f"Game created: {len(game.board.layers)}x{len(game.board.layers[0])}x{len(game.board.layers[0][0])} board"
+        f"Game created: {game.board.layers}x{game.board.height}x{game.board.width} board"
     )
-    if show_grid:
-        game.board.print_board()
     actions = parse_output_file(output_file)
 
     score, time = play(game, actions, show_grid, step_by_step)

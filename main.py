@@ -3,7 +3,8 @@ from src.output import make_output_file
 from src.parser_ import parse_input_file
 
 from src.strategies.random import strategie as random
-from src.strategies.basic_weight import strategie as basic_weight
+from src.strategies._basic_weight import strategie as old_basic_weight
+from src.strategies.basic_weight import run as basic_weight
 
 
 def start():
@@ -22,13 +23,10 @@ def start():
     method = args.method
 
     print(f"Reading file {input_file}")
-    game = parse_input_file(input_file)
+    game, ogame = parse_input_file(input_file)
     print(
-        f"Game created: {len(game.board.layers)}x{len(game.board.layers[0])}x{len(game.board.layers[0][0])} board"
+        f"Game created: {game.board.layers}x{game.board.height}x{game.board.width} board"
     )
-    if show_grid:
-        game.board.print_board()
-        print(game.weight_list())
     if make_excel:
         from src.visualisateur import excel_creation
 
@@ -40,6 +38,8 @@ def start():
             result = random(game)
         case "basic_weight":
             result = basic_weight(game, show_grid)
+        case "old_basic_weight":
+            result = old_basic_weight(ogame)
         case _:
             result = random(game)
 

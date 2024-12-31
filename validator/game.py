@@ -1,6 +1,8 @@
 from time import time
 
-from src.datas import Baloon, Board, Game
+from src.datas.game import Game
+from src.datas.board import WindBoard
+from src.datas.baloon import Baloon
 
 
 def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=False):
@@ -11,21 +13,19 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
     for turn in range(game.turn_count):
         if show_grid:
             print(f"====== Turn {turn} ======")
-        for i, baloon in enumerate(game.list_baloon):
-            baloon.layer += actions[turn][i]
+        for i, baloon in enumerate(game.baloons):
+            baloon.control(actions[turn][i])
 
             if show_grid:
-                _display_turn_for_baloon(game.board, i, baloon)
+                pass
+                # _display_turn_for_baloon(game.board, i, baloon)
 
         game.push_baloons()
 
         for target in game.board.targets:
             if any(
-                baloon != None
-                and game.a_in_range_b(
-                    baloon.pos[0], baloon.pos[1], target[0], target[1]
-                )
-                for baloon in game.list_baloon
+                baloon.alive and game.in_range(baloon.pos2d, target)
+                for baloon in game.baloons
             ):
                 points += 1
                 if show_grid:
@@ -34,7 +34,7 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
     return points, time() - start
 
 
-def _display_turn_for_baloon(board: Board, baloon_id: int, baloon: Baloon | None):
+def _display_turn_for_baloon(board: WindBoard, baloon_id: int, baloon: Baloon | None):
     # printing targets and start
     if not baloon.alive:
         return
@@ -51,11 +51,11 @@ def _display_turn_for_baloon(board: Board, baloon_id: int, baloon: Baloon | None
                 text += "T"
             else:
                 text += " "
-            if (i_row, i_col) == baloon.pos:
+            if (i_row, i_col) == baloon.pos2d:
                 text += "B"
             else:
                 text += " "
             text += "]"
         print(text)
 
-    print(f"baloon {baloon_id}, pos {baloon.pos}, y = {baloon.layer}")
+    print(f"baloon {baloon_id}, pos {baloon.pos}")

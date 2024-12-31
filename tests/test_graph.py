@@ -1,86 +1,35 @@
-from pytest import mark
-from src.graph import Graph
-from src.datas import Board
+from src.datas.board import WeightBoard, WindBoard
+from src.datas.graph import WindGraph
 
-BOARD = Board(
-    [
-        [[(0, 1), (0, 1)], [(0, 1), (0, 1)]],
-        [[(-1, 0), (-1, 0)], [(-1, 0), (-1, 0)]],
-    ],
-    (0, 0),
-    [(1, 1)],
-)
-
-GRAPH = Graph(BOARD)
+start = (0, 0)
+grid_wind = [
+    [[(0, 1), (0, 1)], [(0, 1), (0, 1)]],
+    [[(-1, 0), (-1, 0)], [(-1, 0), (-1, 0)]],
+]
+grid_weight = [[0, 1], [1, 1]]
 
 
-@mark.parametrize(
-    ("graph", "expected"),
-    [
-        (
-            GRAPH,
-            [
-                (0, 0, 0),
-                (0, 1, 0),
-                (0, 0, 1),
-                (0, 1, 1),
-                (1, 0, 0),
-                (1, 1, 0),
-                (1, 0, 1),
-                (1, 1, 1),
-                (0, -1, 0),
-            ],
-        ),
-    ],
-)
-def test_graph_vertices(graph: Graph, expected):
-    assert sorted(graph.vertices) == sorted(expected)
+targets = [(1, 1)]
+board = WindBoard(grid_wind, start, targets)
+wboard = WeightBoard(grid_weight)
 
 
-@mark.parametrize(
-    ("graph", "expected"),
-    [
-        (
-            GRAPH,
-            {
-                (0, 0, 0): {(0, 0, 1)},
-                (0, 1, 0): {(0, 0, 1)},
-                (0, 0, 1): {(0, 0, 0)},
-                (0, 1, 1): {(0, 0, 0)},
-                (1, 0, 0): {(1, 0, 1), (0, 1, 0)},
-                (1, 1, 0): {(1, 0, 1), (0, 1, 0)},
-                (1, 0, 1): {(1, 0, 0), (0, 1, 1)},
-                (1, 1, 1): {(1, 0, 0), (0, 1, 1)},
-                (0, -1, 0): {(0, 0, 1)},
-            },
-        ),
-    ],
-)
-def test_neighbours(graph, expected):
-    assert graph.neighbours_of == expected
+def test_graph():
+    graph = WindGraph(board, wboard)
+
+    assert len(graph.vertices) == 9  # 8 positions + start
+    assert graph[(0, -1, 0)] == {(0, 0, 1)}
 
 
-@mark.parametrize(
-    ("graph", "pointa", "pointb", "expected"),
-    [
-        (GRAPH, (0, 0, 0), (1, 1, 1), False),
-        (GRAPH, (1, 1, 1), (0, 1, 1), True),
-        (GRAPH, (1, 1, 1), (1, 0, 0), True),
-    ],
-)
-def test_is_connexe(graph, pointa, pointb, expected):
-    assert graph.can_be_joined(pointa, pointb) == expected
+def test_can_be_joined():
+    graph = WindGraph(board, wboard)
+
+    assert graph.can_be_joined((0, -1, 0), (0, 1))
+    assert not graph.can_be_joined((0, -1, 0), (1, 1))
 
 
-"""
-@mark.parametrize(
-    ("graph", "pointa", "pointb", "expected"),
-    [
-        (GRAPH, (0, 0, 0), (0, 1, 1), None),
-        (GRAPH, (1, 1, 1), (1, 0, 0), [(1, 1, 1), (1, 0, 0)]),
-        (GRAPH, (1, 1, 1), (1, 0, 1), [(1, 1, 1), (1, 0, 0), (1, 0, 1)]),
-    ],
-)
-def test_path(graph, pointa, pointb, expected):
-    assert graph.path(pointa, pointb) == expected
-"""
+def test_djikstra():
+    graph = WindGraph(board, wboard)
+
+    assert graph.djikstra((0, -1, 0), (1, 1)) is None
+    assert graph.djikstra((0, -1, 0), (0, 1)) == [(0, -1, 0), (0, 0, 1)]

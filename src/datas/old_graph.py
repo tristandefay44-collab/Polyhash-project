@@ -1,11 +1,11 @@
 from math import sqrt
 import math
-from src.datas import Board
+from src.data import Board
 
 
 class Graph:
     vertices: list[tuple[int, int, int]]  # alors, ça veut dire sommets
-    neighbours_of: dict[tuple[int, int, int], set[tuple[int, int, int]]] = {}
+    neighbours_of: dict[tuple[int, int, int], set[tuple[int, int, int]]] = dict()
 
     def __init__(self, board: Board):
         for x in range(board.height):
@@ -93,7 +93,7 @@ class Graph:
                 dist[vert] = math.inf
 
         current = start
-        preced = {}
+        preced = dict()
 
         while (current[0], current[2]) != target:
             x_prime.add(current)
@@ -116,5 +116,4 @@ class Graph:
             result.insert(0, current[1] - pre[1])
             path.append(current)
             current = pre
-        print(path)
         return result

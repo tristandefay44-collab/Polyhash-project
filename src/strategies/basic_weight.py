@@ -1,24 +1,23 @@
-import math
-from src.datas import Game
-from src.graph import Graph
+from math import inf
 from tqdm import trange
+from src.datas.graph import WindGraph
+from src.datas.types import Action, Coordinates, FullCoordinates
+from src.datas.game import Game
 
 
 def get_max_weigth(
-    weight_dict: dict[int, list[tuple[int, int, int]]],
-    banned: int = math.inf,
+    weight_dict: dict[int, list[FullCoordinates]],
+    banned: int = inf,
 ):
-    weight = 0
-    for k in weight_dict.keys():
-        if k > weight and weight_dict[k] != [] and k < banned:
-            weight = k
-
-    return weight
+    for k in range(min(max(weight_dict.keys()), banned), 0, -1):
+        if weight_dict[k] != [] and k < banned:
+            return k
+    return 0
 
 
 def get_target_and_path(
     weight_dict: dict[int, list[tuple[int, int, int]]],
-    graph: Graph,
+    graph: WindGraph,
     current_pos: tuple[int, int, int],
 ):
     weight = get_max_weigth(weight_dict)
@@ -26,89 +25,76 @@ def get_target_and_path(
     # Get a target and its path
     i = -1
     path = None
-    target: tuple[int, int, int] = (0, 0, 0)
-    while path == None or len(path) == 0:
+    target: FullCoordinates = (0, 0, 0)
+    while path == None or len(path) == 1:
         i += 1
         target = weight_dict[weight][i]
-        path = graph.path(
-            current_pos,
-            target,
-        )
-        if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 0):
+        path = graph.djikstra(current_pos, target)
+        if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
     print(f"Weight selected: {weight} | Point selected: {weight_dict[weight][i]}")
-    print(f"Path selected: {path}")
+    print(f"Path selected: {turn_path_to_actions(path)}")
     weight_dict[weight].pop(i)
     return weight, target, path
 
 
-def strategie(game: Game, show_visu: bool = False) -> list[list[int]]:
-    map_weight = dict(
-        sorted(game.weight_list().copy().items(), key=lambda t: t[0], reverse=True)
-    )
-    graph = Graph(game.board)
+def turn_path_to_actions(path: list[FullCoordinates]) -> list[Action]:
+    actions = []
+    for i, v in enumerate(path[1:]):
+        actions.append(v[1] - path[i][1])
+    return actions
+
+
+def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
+    coords_for_weight = game.weight_coords()
+    weight_board = game.weight_board()
+
+    wind_graph = WindGraph(game.board, weight_board)
+    points = 0
 
     for turn in trange(game.turn_count):
-        for baloon in game.list_baloon:
+        for baloon in game.baloons:
             if baloon.alive:
-                if baloon.target == game.board.start:
-                    # Get weight, target and path
-                    weight, target, path = get_target_and_path(
-                        map_weight,
-                        graph,
-                        (
-                            baloon.pos[0],
-                            baloon.layer,
-                            baloon.pos[1],
-                        ),
-                    )
+                fly = True
+                if baloon.pos[1] == -1:
+                    for b in game.baloons:
+                        if b.pos[1] != -1 and game.in_range(b.pos2d, baloon.pos2d):
+                            fly = False
+                if fly:
+                    if baloon.target == baloon.pos2d:
+                        print("Got to target")
+                        coords_for_weight[weight_board[baloon.target]].append(
+                            baloon.target
+                        )
+                        baloon.target = None
+                    if baloon.target == None:
+                        weight, target, path = get_target_and_path(
+                            coords_for_weight, wind_graph, baloon.pos
+                        )
 
-                    # Set
-                    baloon.target = target
-                    baloon.weight = weight
-                    baloon.path = path
+                        # Set
+                        baloon.current_path = turn_path_to_actions(path)
+                        baloon.target = target
 
-                elif baloon.pos == baloon.target or len(baloon.path) == 0:
-                    # For comments, refere yourself to above commented code
-                    weight, target, path = get_target_and_path(
-                        map_weight,
-                        graph,
-                        (
-                            baloon.pos[0],
-                            baloon.layer,
-                            baloon.pos[1],
-                        ),
-                    )
+            baloon.tick()
 
-                    weight_tmp = baloon.weight
-                    target_tmp = baloon.target
+        game.push_baloons()
 
-                    baloon.target = target
-                    baloon.weight = weight
-                    baloon.path = path
+        for target in game.board.targets:
+            if any(
+                baloon.alive and game.in_range(baloon.pos2d, target)
+                for baloon in game.baloons
+            ):
+                points += 1
+                if show_visu:
+                    print(f"{target} is being provided internet access")
 
-                    if weight_tmp in map_weight.keys():
-                        map_weight[weight_tmp].append(target_tmp)
-                    else:
-                        map_weight[weight_tmp] = [target_tmp]
-
-                baloon.layer += baloon.path[0]
-                baloon.total_path.append(baloon.path.pop(0))
-            else:
-                pass
-                # print(f"Baloon is dead at turn {nb_tour}")
-                # baloon.total_path.append(0)
         if show_visu:
             from src.visualisateur import visu_creation
 
             visu_creation(game)
-        game.push_baloons()
-        for i, b in enumerate(game.list_baloon):
-            print(i, b)
 
-    liste_instructe = []
-    for i in game.list_baloon:
-        liste_instructe.append(i.total_path)
-    print(f"Instructions: {liste_instructe}")
-    return liste_instructe
+    print(f"Score: {points}")
+    print(f"Instructions: {[b.path for b in game.baloons]}")
+    return [b.path for b in game.baloons]
