@@ -5,6 +5,7 @@ from src.parser_ import parse_input_file
 from src.strategies.random import strategie as random
 from src.strategies._basic_weight import strategie as old_basic_weight
 from src.strategies.basic_weight import run as basic_weight
+from src.strategies.basic_weight_2 import run as basic_weight2
 
 
 def start():
@@ -40,6 +41,8 @@ def start():
             result = basic_weight(game, show_grid)
         case "old_basic_weight":
             result = old_basic_weight(ogame)
+        case "basic_weight_2":
+            result = basic_weight2(game, show_grid)
         case _:
             result = random(game)
 

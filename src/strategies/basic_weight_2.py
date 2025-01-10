@@ -1,0 +1,104 @@
+from math import inf
+from tqdm import trange
+from src.datas.graph import WindGraph
+from src.datas.types import Action, Coordinates, FullCoordinates
+from src.datas.game import Game
+
+
+def get_max_weigth(
+    weight_dict: dict[int, list[FullCoordinates]],
+    banned: int = inf,
+):
+    for k in range(min(max(weight_dict.keys()), banned), 0, -1):
+        if weight_dict[k] != [] and k < banned:
+            return k
+    return 0
+
+
+def get_target_and_path(
+    weight_dict: dict[int, list[tuple[int, int, int]]],
+    current_pos: tuple[int, int, int],
+    game: Game,
+):
+    weight = get_max_weigth(weight_dict)
+
+    # Get a target and its path
+    i = -1
+    path = None
+    target: FullCoordinates = (0, 0, 0)
+    while path == None or len(path) == 1:
+        i += 1
+        target = weight_dict[weight][i]
+        n_board = game.board.reduce((current_pos[0], current_pos[2]), target)
+        graph = WindGraph(n_board)
+        path = graph.djikstra(current_pos, target)
+        if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
+            weight = get_max_weigth(weight_dict, weight)
+            i = 0
+    print(f"Weight selected: {weight} | Point selected: {weight_dict[weight][i]}")
+    print(f"Path selected: {turn_path_to_actions(path)}")
+    weight_dict[weight].pop(i)
+    return weight, target, path
+
+
+def turn_path_to_actions(path: list[FullCoordinates]) -> list[Action]:
+    actions = []
+    for i, v in enumerate(path[1:]):
+        actions.append(v[1] - path[i][1])
+    return actions
+
+
+def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
+    coords_for_weight = game.weight_coords()
+    weight_board = game.weight_board()
+
+    points = 0
+
+    for turn in trange(game.turn_count):
+        for baloon in game.baloons:
+            if baloon.alive:
+                fly = True
+                if baloon.pos[1] == -1:
+                    for b in game.baloons:
+                        if b.pos[1] != -1 and game.in_range(b.pos2d, baloon.pos2d):
+                            fly = False
+                if fly:
+                    if baloon.target == baloon.pos2d:
+                        print("Got to target")
+                        coords_for_weight[weight_board[baloon.target]].append(
+                            baloon.target
+                        )
+                        baloon.target = None
+                    if baloon.target == None:
+                        weight, target, path = get_target_and_path(
+                            coords_for_weight, baloon.pos, game
+                        )
+
+                        # Set
+                        baloon.current_path = turn_path_to_actions(path)
+                        baloon.target = target
+
+            baloon.tick()
+
+        game.push_baloons()
+        print(f"TURN {turn}")
+
+        for target in game.board.targets:
+            if any(
+                baloon.alive
+                and game.in_range(baloon.pos2d, target)
+                and baloon.pos[1] != -1
+                for baloon in game.baloons
+            ):
+                points += 1
+                if show_visu:
+                    print(f"{target} is being provided internet access")
+
+        if show_visu:
+            from src.visualisateur import visu_creation
+
+            visu_creation(game)
+
+    print(f"Score: {points}")
+    print(f"Instructions: {[b.path for b in game.baloons]}")
+    return [b.path for b in game.baloons]

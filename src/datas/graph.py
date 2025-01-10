@@ -5,16 +5,10 @@ from src.datas.board import WeightBoard, WindBoard
 
 class WindGraph:
     edges: dict[FullCoordinates, set[FullCoordinates]] = dict()
-    weight_board: WeightBoard
-    max_weight: int
 
-    def __init__(self, board: WindBoard, wboard: WeightBoard):
-        self.weight_board = wboard
-        self.max = 0
-        for _, v in self.weight_board:
-            if self.max < v:
-                self.max = v
+    def __init__(self, board: WindBoard):
         for pos, wind in board:
+            print(wind, pos)
             dest = (pos[0] + wind[0], pos[1], (pos[2] + wind[1]) % board.width)
             for action in (-1, 0, 1):
                 new_pos = (pos[0], pos[1] + action, pos[2])
@@ -30,7 +24,7 @@ class WindGraph:
 
         # Add the start in the graph
         x, z = board.start
-        wind = board[x, 0, z]
+        wind = board[(x, 0, z)]
         dest = (x + wind[0], 0, (z + wind[1]) % board.width)
         self.edges[(x, -1, z)] = {dest}
 
@@ -40,12 +34,6 @@ class WindGraph:
     @property
     def vertices(self) -> set[FullCoordinates]:
         return set(self.edges.keys())
-
-    def weight(
-        self,
-        a: FullCoordinates,
-    ):
-        return self.max - self.weight_board[(a[0], a[1])] + 1
 
     def can_be_joined(self, start: FullCoordinates, target: Coordinates):
         visited = {start}
@@ -67,35 +55,6 @@ class WindGraph:
     ] = dict()
 
     def dijkstra(
-        self, start: FullCoordinates, end: Coordinates, height: int
-    ) -> list[FullCoordinates]:
-        dist = {node: float("inf") for node in self.vertices}
-        dist[start] = 0
-        queue = [start]
-        backtrace = {start: None}
-        while queue:
-            node = queue.pop(0)
-            for neigh in self[node]:
-                distance = self.distance(node, neigh)
-                if dist[neigh] > dist[node] + distance:
-                    dist[neigh] = dist[node] + distance
-                    queue.append(neigh)
-                    backtrace[neigh] = node
-
-        path = []
-        current = (end[0], 0, end[1])
-        for i in range(height):
-            n = (end[0], i, end[1])
-            if dist[n] < dist[current]:
-                current = n
-        while True:
-            path.append(current)
-            current = backtrace[current]
-            if current is None:
-                break
-        return path[::-1], dist[end]
-
-    def djikstra(
         self, start: FullCoordinates, end: Coordinates
     ) -> list[FullCoordinates]:
         if not self.can_be_joined(start, end):
@@ -116,8 +75,7 @@ class WindGraph:
             x_prime.add(current)
             for x in self[current]:
                 if x not in x_prime:
-                    d = dist[current] + self.weight(x)
-                    # This make the path uses the most weightening path to go to it... it's not good at all
+                    d = dist[current] + 1
                     if d < dist[x]:
                         dist[x] = d
                         preced[x] = current

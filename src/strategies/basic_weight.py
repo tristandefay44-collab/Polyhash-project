@@ -29,7 +29,7 @@ def get_target_and_path(
     while path == None or len(path) == 1:
         i += 1
         target = weight_dict[weight][i]
-        path = graph.djikstra(current_pos, target)
+        path = graph.dijkstra(current_pos, target)
         if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
@@ -50,7 +50,7 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     coords_for_weight = game.weight_coords()
     weight_board = game.weight_board()
 
-    wind_graph = WindGraph(game.board, weight_board)
+    wind_graph = WindGraph(game.board)
     points = 0
 
     for turn in trange(game.turn_count):

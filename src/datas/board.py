@@ -7,6 +7,9 @@ class WindBoard:
     height: int = 0
     width: int = 0
 
+    min_x: int
+    min_z: int
+
     start: Coordinates
 
     targets: list[Coordinates]
@@ -16,9 +19,14 @@ class WindBoard:
         grid: list[list[list[Wind]]],
         start: tuple[int, int],
         targets: list[Coordinates],
+        min_x: int = 0,
+        min_z: int = 0,
     ) -> None:
         self.start = start
         self.targets = targets
+
+        self.min_x = min_x
+        self.min_z = min_z
 
         self.layers = len(grid)
         for y, layer in enumerate(grid):
@@ -36,9 +44,9 @@ class WindBoard:
 
     def is_in_bound(self, pos: FullCoordinates):
         return (
-            pos[0] >= 0
+            pos[0] >= self.min_x
             and pos[1] >= 0
-            and pos[2] >= 0
+            and pos[2] >= self.min_z
             and pos[0] < self.height
             and pos[1] < self.layers
             and pos[2] < self.width
@@ -47,6 +55,28 @@ class WindBoard:
     def __iter__(self):
         for p, t in self.board.items():
             yield p, t
+
+    def reduce(self, a: Coordinates, b: Coordinates) -> "WindBoard":
+        xa, za = a
+        xb, zb = b
+
+        if xa > xb:
+            xa, xb = xb, xa
+
+        if za > zb:
+            za, zb = zb, za
+
+        new_grid = []
+        for y in range(self.layers):
+            layer = []
+            for x in range(xa, xb + 1):
+                line = []
+                for z in range(za, zb + 1):
+                    line.append(self[(x, y, z)])
+                layer.append(line)
+            new_grid.append(line)
+
+        return WindBoard(new_grid, self.start, None, xa, za)
 
 
 class WeightBoard:
