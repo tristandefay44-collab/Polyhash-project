@@ -45,6 +45,7 @@ class Baloon:
     def control(self, action: Action):
         if self.pos[1] + action >= self.grid_size[0] or self.pos[1] + action < 0:
             self.alive = False
+            self.path.append(action)
             return
         self.pos = (self.pos[0], self.pos[1] + action, self.pos[2])
         self.path.append(action)

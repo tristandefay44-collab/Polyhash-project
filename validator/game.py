@@ -14,7 +14,8 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
         if show_grid:
             print(f"====== Turn {turn} ======")
         for i, baloon in enumerate(game.baloons):
-            baloon.control(actions[turn][i])
+            if actions[turn][i] != 0:
+                baloon.control(actions[turn][i])
 
             if show_grid:
                 pass
@@ -24,12 +25,19 @@ def play(game: Game, actions: list[list[int]], show_grid=False, step_by_step=Fal
 
         for target in game.board.targets:
             if any(
-                baloon.alive and game.in_range(baloon.pos2d, target)
+                baloon.alive
+                and game.in_range(baloon.pos2d, target)
+                and baloon.pos[1] != -1
                 for baloon in game.baloons
             ):
                 points += 1
                 if show_grid:
                     print(f"{target} is being provided internet access")
+
+        if show_grid:
+            from src.visualisateur import visu_creation
+
+            visu_creation(game)
 
     return points, time() - start
 

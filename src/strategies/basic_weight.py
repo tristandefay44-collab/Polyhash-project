@@ -80,10 +80,13 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
             baloon.tick()
 
         game.push_baloons()
+        print(f"TURN {turn}")
 
         for target in game.board.targets:
             if any(
-                baloon.alive and game.in_range(baloon.pos2d, target)
+                baloon.alive
+                and game.in_range(baloon.pos2d, target)
+                and baloon.pos[1] != -1
                 for baloon in game.baloons
             ):
                 points += 1
