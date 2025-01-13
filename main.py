@@ -5,7 +5,7 @@ from src.parser_ import parse_input_file
 from src.strategies.random import strategie as random
 from src.strategies._basic_weight import strategie as old_basic_weight
 from src.strategies.basic_weight import run as basic_weight
-
+from src.strategies.neighbourg import run as neighbourg
 
 def start():
     parser = argparse.ArgumentParser()
@@ -40,6 +40,8 @@ def start():
             result = basic_weight(game, show_grid)
         case "old_basic_weight":
             result = old_basic_weight(ogame)
+        case "neighbourg":
+            result= neighbourg(game)
         case _:
             result = random(game)
 
