@@ -30,8 +30,9 @@ def get_target_and_path(
         i += 1
         target = weight_dict[weight][i]
         n_board = game.board.reduce((current_pos[0], current_pos[2]), target)
-        graph = WindGraph(n_board)
-        path = graph.djikstra(current_pos, target)
+        print("target", target)
+        graph = WindGraph(n_board, False)
+        path = graph.dijkstra(current_pos, target)
         if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0

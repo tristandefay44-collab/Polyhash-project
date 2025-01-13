@@ -88,6 +88,8 @@ def visu_creation(game: Game):
                     texte += "B"
                 if baloon.alive:
                     alive_baloon += 1
+                if baloon.target == (row_idx, col_idx):
+                    texte += "N"
             if alive_baloon == 0:
                 fenetre.destroy()
             if value != 0:

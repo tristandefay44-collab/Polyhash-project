@@ -6,10 +6,13 @@ from src.datas.board import WeightBoard, WindBoard
 class WindGraph:
     edges: dict[FullCoordinates, set[FullCoordinates]] = dict()
 
-    def __init__(self, board: WindBoard):
+    def __init__(self, board: WindBoard, r: bool = True):
         for pos, wind in board:
-            print(wind, pos)
-            dest = (pos[0] + wind[0], pos[1], (pos[2] + wind[1]) % board.width)
+            dest = (
+                pos[0] + wind[0],
+                pos[1],
+                (pos[2] + wind[1]) % board.width if r else (pos[2] + wind[1]),
+            )
             for action in (-1, 0, 1):
                 new_pos = (pos[0], pos[1] + action, pos[2])
                 if board.is_in_bound(new_pos):
@@ -25,10 +28,12 @@ class WindGraph:
         # Add the start in the graph
         x, z = board.start
         wind = board[(x, 0, z)]
-        dest = (x + wind[0], 0, (z + wind[1]) % board.width)
+        dest = (x + wind[0], 0, (z + wind[1]) % board.width if r else (z + wind[1]))
         self.edges[(x, -1, z)] = {dest}
 
     def __getitem__(self, pos: FullCoordinates):
+        if not self.edges.get(pos):
+            return set()
         return self.edges[pos]
 
     @property

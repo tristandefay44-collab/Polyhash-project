@@ -1,3 +1,4 @@
+from math import sqrt
 from src.datas.types import Coordinates, FullCoordinates, Wind
 
 
@@ -30,9 +31,9 @@ class WindBoard:
 
         self.layers = len(grid)
         for y, layer in enumerate(grid):
-            self.height = len(layer)
+            self.height = len(layer) + min_x
             for x, line in enumerate(layer):
-                self.width = len(line)
+                self.width = len(line) + min_z
                 for z, wind in enumerate(line):
                     self.board[(x, y, z)] = wind
 
@@ -63,18 +64,26 @@ class WindBoard:
         if xa > xb:
             xa, xb = xb, xa
 
-        if za > zb:
-            za, zb = zb, za
+        if abs(za - zb) > self.width:
+            if za > zb:
+                zb, za = za, zb
+            else:
+                za, zb = zb, za
+        else:
+            if za > zb:
+                za, zb = zb, za
+            else:
+                zb, za = za, zb
 
         new_grid = []
         for y in range(self.layers):
             layer = []
             for x in range(xa, xb + 1):
                 line = []
-                for z in range(za, zb + 1):
-                    line.append(self[(x, y, z)])
+                for z in range(za, za + abs(za - zb) + 1):
+                    line.append(self[(x, y, z % self.width)])
                 layer.append(line)
-            new_grid.append(line)
+            new_grid.append(layer)
 
         return WindBoard(new_grid, self.start, None, xa, za)
 
