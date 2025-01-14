@@ -5,55 +5,56 @@ from src.datas.types import Action, Coordinates, FullCoordinates
 from src.datas.game import Game, Baloon
 global dictionnaire,liste
 
-liste=[]
 dictionnaire={}
 
-def nearest_target(baloon : Baloon,game: Game,graph: WindGraph,weighboard ):
-    global dictionnaire
+def nearest_target(baloon : Baloon,game: Game,graph: WindGraph,weighboard, dictionnaire ):
     path=None
-    ranges=0
+    target=None
+    ranges=1
     max_weight=0
-    while path is None or ranges <6:
+    while path is None and  ranges <10:
         ranges+=1
         for x in range(ranges*2+1):
             for z in range(ranges*2+1):
-                position=(baloon.pos[0]+x-ranges,baloon.pos[2]+z-ranges)
-                tot_posi=(baloon.pos[0]+x-ranges,baloon.pos[1],baloon.pos[2]+z-ranges)
-                if position not in dictionnaire.keys() and weighboard.is_in_bound(position):
-                    current_weight=weighboard[position]
+                current_target=(baloon.pos[0]+x-ranges,baloon.pos[2]+z-ranges)
+                if str(current_target) not in dictionnaire.keys() and weighboard.is_in_bound(current_target):
+                    current_weight=weighboard[current_target]
                     if current_weight>max_weight:
                         max_weight=current_weight
-                        target= position
-                        print(target)
-                        path=graph.djikstra(baloon.pos,position)
+                        target= current_target
+                        path=graph.djikstra(baloon.pos,current_target)
+                        if path is not None and len(path)>10:
+                            path = None
+                            target=None
+                            max_weight =0
                     elif current_weight==max_weight:
-                        path2= graph.djikstra(baloon.pos,position)  # position est que (x, z) sauf que dijkstra prend
-                                                                # (x,y,z) pour le premier argument
+                        path2= graph.djikstra(baloon.pos,current_target)  # current_target est que (x, z) sauf que dijkstra prend
                         if path2 is not None:
-                            print(position)
-                            if path is None :
-                                target = position
+                            if path is None and len(path2)<=10:
+                                target = current_target
                                 path = path2
-                            if len(path)> len(path2):
-                                target = position
-                                path = path2
-    print("lààààà")
-    print(path)
-    deactivate(target,len(path)+game.radius)
-    return target, turn_path_to_actions(path)
+                            if path is not None:
+                                if len(path)> len(path2) and len(path2)<=10:
+                                    target = current_target
+                                    path = path2
+    if path is not None:
+        dico = deactivate(target,len(path)+game.radius,dictionnaire)
+        return target, turn_path_to_actions(path) , dico
+    else : 
+        return baloon.pos2d , [1] , dictionnaire
 
-def deactivate(target,duration): 
-    global dictionnaire
+def deactivate(target,duration,dictionnaire): 
     dictionnaire[str(target)]=duration
+    return dictionnaire
 
-def activate():
-    global dictionnaire, liste
+def activate(dictionnaire):
     dictionnaire2= dictionnaire.copy()
     for key in dictionnaire2.keys():
         if dictionnaire2[str(key)]==1:
             del dictionnaire[str(key)]
         else:
             dictionnaire[str(key)]-=1
+    return dictionnaire
 
 def turn_path_to_actions(path: list[FullCoordinates]) -> list[Action]:
     actions = []
@@ -67,22 +68,24 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     weight_board = game.weight_board()
     wind_graph = WindGraph(game.board, weight_board)
     points = 0
-
+    dictionnaire={}
     for turn in trange(game.turn_count):
         for baloon in game.baloons:
             if baloon.alive:
+                print("ballon en vie")
+                print(baloon.target)
                 fly = True
-                if baloon.pos[1] == -1:
+                """if baloon.pos[1] == -1:
                     for b in game.baloons:
                         if b.pos[1] != -1 and game.in_range(b.pos2d, baloon.pos2d):
-                            fly = False
+                            fly = False"""
                 if fly:
                     if baloon.target == baloon.pos2d:
                         print("Got to target")
                         baloon.target = None
 
                     if baloon.target == None:
-                        target, path = nearest_target(baloon,game,wind_graph,weight_board)
+                        target, path,dictionnaire = nearest_target(baloon,game,wind_graph,weight_board,dictionnaire)
                         print("///////////////////////////")
                         print(dictionnaire)
                         print(target)
@@ -93,7 +96,8 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
             baloon.tick()
 
         game.push_baloons()
-        activate()
+        activate(dictionnaire)
+        print(dictionnaire)
         print(f"TURN {turn}")
 
         for target in game.board.targets:
