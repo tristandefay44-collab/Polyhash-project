@@ -3,7 +3,8 @@ from tqdm import trange
 from src.datas.graph import WindGraph
 from src.datas.types import Action, Coordinates, FullCoordinates
 from src.datas.game import Game
-from src.data.board import Board
+from src.data import Board
+from src.data import Baloon
 
 
 
@@ -11,9 +12,29 @@ def get_target_and_path(
     graph: WindGraph,
     current_pos: tuple[int, int, int],
 ):
-    def nearest(current_pos,targets):
+    def nearest(self,current_pos, targets):
+        d=[]
+        pa=[]
+        t=()
         for i in range(len(targets)):
-            
+            d[i]=1000000
+            for j in range(self.gridsize[0]):
+                t=(targets[i][0],j, targets[i][1])
+                try:
+                    p=graph.dijkstra(self,current_pos,t)
+                except:
+                    pass
+                if len(p)<d[i]:
+                    d[i]=len(p)
+                    pa.append(p)
+        min=10000000
+        for i in range(len(d)):
+            if d[i]<min:
+                dest=d[i]
+                path=pa[i]
+        return dest, path
+                
+
 
 
     # Get a target and its path
@@ -22,7 +43,7 @@ def get_target_and_path(
     target: FullCoordinates = (0, 0, 0)
     while path == None or len(path) == 1:
         i += 1
-        target = 
+        target,path=nearest(self,current_pos,game.targets)
         path = graph.djikstra(current_pos, target)
         if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
