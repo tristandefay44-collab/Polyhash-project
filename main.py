@@ -5,6 +5,7 @@ from src.parser_ import parse_input_file
 from src.strategies.random import strategie as random
 from src.strategies.basic_weight import run as basic_weight
 from src.strategies.neighbourg import run as neighbourg
+from src.strategies.glouton import run as glouton
 
 
 def start():
@@ -40,8 +41,12 @@ def start():
             result = basic_weight(game, show_grid)
         case "neighbourg":
             result = neighbourg(game)
-        case _:
+
+        case None:
             result = random(game)
+
+        case "glouton":
+            result = glouton(game)
 
     make_output_file(output_file, result)
 
