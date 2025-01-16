@@ -23,7 +23,7 @@ def start():
     method = args.method
 
     print(f"Reading file {input_file}")
-    game, ogame = parse_input_file(input_file)
+    game = parse_input_file(input_file)
     print(
         f"Game created: {game.board.layers}x{game.board.height}x{game.board.width} board"
     )
