@@ -7,35 +7,31 @@ from src.data import Board
 from src.data import Baloon
 
 
-
 def get_target_and_path(
     graph: WindGraph,
     current_pos: tuple[int, int, int],
 ):
-    def nearest(self,current_pos, targets):
-        d=[]
-        pa=[]
-        t=()
+    def nearest(self, current_pos, targets):
+        d = []
+        pa = []
+        t = ()
         for i in range(len(targets)):
-            d[i]=1000000
+            d[i] = 1000000
             for j in range(self.gridsize[0]):
-                t=(targets[i][0],j, targets[i][1])
+                t = (targets[i][0], j, targets[i][1])
                 try:
-                    p=graph.dijkstra(self,current_pos,t)
+                    p = graph.dijkstra(self, current_pos, t)
                 except:
                     pass
-                if len(p)<d[i]:
-                    d[i]=len(p)
+                if len(p) < d[i]:
+                    d[i] = len(p)
                     pa.append(p)
-        min=10000000
+        min = 10000000
         for i in range(len(d)):
-            if d[i]<min:
-                dest=d[i]
-                path=pa[i]
+            if d[i] < min:
+                dest = d[i]
+                path = pa[i]
         return dest, path
-                
-
-
 
     # Get a target and its path
     i = -1
@@ -43,8 +39,8 @@ def get_target_and_path(
     target: FullCoordinates = (0, 0, 0)
     while path == None or len(path) == 1:
         i += 1
-        target,path=nearest(self,current_pos,game.targets)
-        path = graph.djikstra(current_pos, target)
+        target, path = nearest(self, current_pos, game.targets)
+        path = graph.dijkstra(current_pos, target)
         if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
