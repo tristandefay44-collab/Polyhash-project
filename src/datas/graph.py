@@ -5,17 +5,14 @@ from src.datas.board import WeightBoard, WindBoard
 
 class WindGraph:
     edges: dict[FullCoordinates, set[FullCoordinates]] = dict()
-    weight_board: WeightBoard
-    max_weight: int
 
-    def __init__(self, board: WindBoard, wboard: WeightBoard):
-        self.weight_board = wboard
-        self.max = 0
-        for _, v in self.weight_board:
-            if self.max < v:
-                self.max = v
+    def __init__(self, board: WindBoard, r: bool = True):
         for pos, wind in board:
-            dest = (pos[0] + wind[0], pos[1], (pos[2] + wind[1]) % board.width)
+            dest = (
+                pos[0] + wind[0],
+                pos[1],
+                (pos[2] + wind[1]) % board.width if r else (pos[2] + wind[1]),
+            )
             for action in (-1, 0, 1):
                 new_pos = (pos[0], pos[1] + action, pos[2])
                 if board.is_in_bound(new_pos):
@@ -30,22 +27,18 @@ class WindGraph:
 
         # Add the start in the graph
         x, z = board.start
-        wind = board[x, 0, z]
-        dest = (x + wind[0], 0, (z + wind[1]) % board.width)
+        wind = board[(x, 0, z)]
+        dest = (x + wind[0], 0, (z + wind[1]) % board.width if r else (z + wind[1]))
         self.edges[(x, -1, z)] = {dest}
 
     def __getitem__(self, pos: FullCoordinates):
+        if not self.edges.get(pos):
+            return set()
         return self.edges[pos]
 
     @property
     def vertices(self) -> set[FullCoordinates]:
         return set(self.edges.keys())
-
-    def weight(
-        self,
-        a: FullCoordinates,
-    ):
-        return self.max - self.weight_board[(a[0], a[1])] + 1
 
     def can_be_joined(self, start: FullCoordinates, target: Coordinates):
         visited = {start}
@@ -62,18 +55,18 @@ class WindGraph:
                         waiting_room.add(neighbour)
         return False
 
-    djikstra_know_paths: dict[
+    dijkstra_know_paths: dict[
         tuple[FullCoordinates, Coordinates], list[FullCoordinates]
     ] = dict()
 
-    def djikstra(
+    def dijkstra(
         self, start: FullCoordinates, end: Coordinates
     ) -> list[FullCoordinates]:
         if not self.can_be_joined(start, end):
             return None
 
-        if self.djikstra_know_paths.get((start, end)):
-            return self.djikstra_know_paths[(start, end)]
+        if self.dijkstra_know_paths.get((start, end)):
+            return self.dijkstra_know_paths[(start, end)]
 
         x_prime = set()
         dist: dict[FullCoordinates, int | float] = dict()
@@ -87,8 +80,7 @@ class WindGraph:
             x_prime.add(current)
             for x in self[current]:
                 if x not in x_prime:
-                    d = dist[current] + self.weight(x)
-                    # This make the path uses the most weightening path to go to it... it's not good at all
+                    d = dist[current] + 1
                     if d < dist[x]:
                         dist[x] = d
                         preced[x] = current
@@ -108,8 +100,5 @@ class WindGraph:
         path.append(current)
         path.reverse()
 
-        self.djikstra_know_paths[(start, end)] = path
+        self.dijkstra_know_paths[(start, end)] = path
         return path
-
-    """def a_star(self, start: FullCoordinates, end: Coordinates
-    ) -> list[FullCoordinates]:"""

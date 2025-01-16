@@ -3,39 +3,24 @@ from tqdm import trange
 from src.datas.graph import WindGraph
 from src.datas.types import Action, Coordinates, FullCoordinates
 from src.datas.game import Game
-from src.data import Board
-from src.data import Baloon
 
+
+def get_max_weigth(
+    weight_dict: dict[int, list[FullCoordinates]],
+    banned: int = inf,
+):
+    for k in range(min(max(weight_dict.keys()), banned), 0, -1):
+        if weight_dict[k] != [] and k < banned:
+            return k
+    return 0
 
 
 def get_target_and_path(
-    graph: WindGraph,
+    weight_dict: dict[int, list[tuple[int, int, int]]],
     current_pos: tuple[int, int, int],
+    game: Game,
 ):
-    def nearest(self,current_pos, targets):
-        d=[]
-        pa=[]
-        t=()
-        for i in range(len(targets)):
-            d[i]=1000000
-            for j in range(self.gridsize[0]):
-                t=(targets[i][0],j, targets[i][1])
-                try:
-                    p=graph.dijkstra(self,current_pos,t)
-                except:
-                    pass
-                if len(p)<d[i]:
-                    d[i]=len(p)
-                    pa.append(p)
-        min=10000000
-        for i in range(len(d)):
-            if d[i]<min:
-                dest=d[i]
-                path=pa[i]
-        return dest, path
-                
-
-
+    weight = get_max_weigth(weight_dict)
 
     # Get a target and its path
     i = -1
@@ -43,8 +28,11 @@ def get_target_and_path(
     target: FullCoordinates = (0, 0, 0)
     while path == None or len(path) == 1:
         i += 1
-        target,path=nearest(self,current_pos,game.targets)
-        path = graph.djikstra(current_pos, target)
+        target = weight_dict[weight][i]
+        n_board = game.board.reduce((current_pos[0], current_pos[2]), target)
+        print("target", target)
+        graph = WindGraph(n_board, False)
+        path = graph.dijkstra(current_pos, target)
         if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
@@ -65,7 +53,6 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     coords_for_weight = game.weight_coords()
     weight_board = game.weight_board()
 
-    wind_graph = WindGraph(game.board, weight_board)
     points = 0
 
     for turn in trange(game.turn_count):
@@ -85,7 +72,7 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
                         baloon.target = None
                     if baloon.target == None:
                         weight, target, path = get_target_and_path(
-                            coords_for_weight, wind_graph, baloon.pos
+                            coords_for_weight, baloon.pos, game
                         )
 
                         # Set
@@ -95,10 +82,13 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
             baloon.tick()
 
         game.push_baloons()
+        print(f"TURN {turn}")
 
         for target in game.board.targets:
             if any(
-                baloon.alive and game.in_range(baloon.pos2d, target)
+                baloon.alive
+                and game.in_range(baloon.pos2d, target)
+                and baloon.pos[1] != -1
                 for baloon in game.baloons
             ):
                 points += 1
