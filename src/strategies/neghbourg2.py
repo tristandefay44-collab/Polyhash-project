@@ -16,7 +16,7 @@ def nearest_target(baloon : Baloon,game: Game,graph: WindGraph,weighboard, dicti
     liste=[(baloon.pos)]
     liste_tampon=[]
     liste_utilise=[]
-    while len(liste)>0 and ranges<10 :
+    while len(liste)>0 and ranges<30 :
         ranges+=1
         liste_tampon=[]
         current=liste.pop(0)
@@ -37,12 +37,14 @@ def nearest_target(baloon : Baloon,game: Game,graph: WindGraph,weighboard, dicti
                             liste.append(i)
                 liste_utilise.append(val)
     if target is not None :
-        path =graph.djikstra(baloon.pos, target)
+        path =graph.dijkstra(baloon.pos, target)
+    elif target is None or all([v == 0 for v in path]): 
+        return baloon.pos2d , [1,0,-1] , dictionnaire
     if path is not None:
         dico = deactivate(target,len(path)+game.radius,dictionnaire)
         return target, turn_path_to_actions(path) , dico
     else : 
-        return baloon.pos2d , [1] , dictionnaire
+        return baloon.pos2d , [1,0,-1] , dictionnaire
 
 def deactivate(target,duration,dictionnaire): 
     dictionnaire[str(target)]=duration
@@ -76,7 +78,12 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
             if baloon.alive:
                 print("ballon en vie")
                 print(baloon.target)
+                print(baloon.path)
                 fly = True
+                """if baloon.pos[1] == -1:
+                    for b in game.baloons:
+                        if b.pos[1] != -1 and game.in_range(b.pos2d, baloon.pos2d):
+                            fly = False"""
                 if fly:
                     if baloon.target == baloon.pos2d:
                         print("Got to target")

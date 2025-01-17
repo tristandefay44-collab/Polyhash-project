@@ -41,14 +41,17 @@ def start():
             result = basic_weight(game, show_grid)
         case "neighbourg":
             result= neighbourg(game)
-        case _:
-            result = random(game)
-
+        
         case "glouton":
             result = glouton(game)
         
         case "neghbourg2":
             result = neghbourg2(game, show_grid)
+
+        case _:
+            result = random(game)
+
+
     
     make_output_file(output_file, result)
 
