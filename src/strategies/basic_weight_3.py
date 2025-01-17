@@ -55,9 +55,9 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
 
     def reduced_target(targets, cluster):
         red_targ=[]
-        for t in targets:
-            if clusters[0][0]<=t[0]<=clusters[0][1]+1 and clusters[1][0]<=t[1]<=clusters[1][1]+1:
-                red_targ.append(t)
+        for i in range(len(targets)):
+            if cluster[0][0]<=targets[i][0]<=cluster[0][1]+1 and cluster[1][0]<=targets[i][1]<=cluster[1][1]+1:
+                red_targ.append(targets[i])
         return red_targ
 
     def new_start(game, original_start, clusters):
@@ -102,7 +102,7 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     
     points = 0
 
-    if game.board.height>50 and game.board.widht>50:
+    if game.board.height>50 and game.board.width>50:
         clusters = game.clusters(game)
         nstart = {i: [] for i in range(len(clusters))}
         reduced_target = {i: [] for i in range(len(clusters))}
@@ -115,14 +115,6 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
         
         return points
         
-
-
-
-
-
-
-
-
     for turn in trange(game.turn_count):
         for baloon in game.baloons:
             if baloon.alive:
