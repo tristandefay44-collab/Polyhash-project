@@ -91,7 +91,7 @@ class Game:
     def clusters(self):
         placement = {i: 0 for i in range(self.board.width)}
         cluster_cols = []
-        for t in self.targets:
+        for t in self.board.targets:
             for y in range(self.radius + 1):
                 col = (t[1] + y) % self.board.width
                 placement[col] += 1
@@ -116,7 +116,7 @@ class Game:
         for key in cluster_cols:
             ystart,yend=key[0],key[1]
             placement2 = {i: 0 for i in range(self.board.width)}
-            for t in self.targets:
+            for t in self.board.targets:
                 if ystart <= t[0] <= yend :
                     for x in range(self.radius + 1):
                         row = t[1] + x

@@ -102,8 +102,8 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     
     points = 0
 
-    if game.board.height>50 and game.board.width>50:
-        clusters = game.clusters(game)
+    if game.board.height>30 and game.board.width>30:
+        clusters = game.clusters()
         nstart = {i: [] for i in range(len(clusters))}
         reduced_target = {i: [] for i in range(len(clusters))}
         
