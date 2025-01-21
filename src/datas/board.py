@@ -58,6 +58,9 @@ class WindBoard:
             yield p, t
 
     def reduce(self, a: Coordinates, b: Coordinates) -> "WindBoard":
+        """
+        Create a sub board only reduced to the rectangle from point A to B
+        """
         xa, za = a
         xb, zb = b
 

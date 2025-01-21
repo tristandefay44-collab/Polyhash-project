@@ -32,6 +32,9 @@ def parse_input_file(file: str) -> Game:
 
 
 def parse_row(line: str, n_colls: int) -> list[tuple[int, int]]:
+    """
+    Parsing a line into a row of wind
+    """
     line_inted = list(map(int, line.split(" ")))  # interesting name,I know
     row: list[tuple[int, int]] = []
     for i_coll in range(n_colls):

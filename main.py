@@ -1,3 +1,7 @@
+"""
+Main entrypoint
+"""
+
 import argparse
 from src.output import make_output_file
 from src.parser_ import parse_input_file
@@ -9,7 +13,9 @@ from src.strategies.glouton import run as glouton
 from src.strategies.neghbourg2 import run as neghbourg2
 from src.strategies.basic_weight_3 import run as bw3
 
+
 def start():
+    # Parser definition
     parser = argparse.ArgumentParser()
     parser.add_argument("input_file", type=str)
     parser.add_argument("output_file", type=str)
@@ -24,17 +30,20 @@ def start():
     make_excel = args.make_excel
     method = args.method
 
+    # Initiating game
     print(f"Reading file {input_file}")
     game = parse_input_file(input_file)
     print(
         f"Game created: {game.board.layers}x{game.board.height}x{game.board.width} board"
     )
     if make_excel:
+        # Export an excel representing the grid
         from src.visualisateur import excel_creation
 
         print(excel_creation(game, "_" + input_file[9]))
         return
 
+    # Execute the different strategies
     match method:
         case "random":
             result = random(game)
@@ -50,7 +59,7 @@ def start():
             result = bw3(game)
         case _:
             result = random(game)
-
+    
     make_output_file(output_file, result)
 
 

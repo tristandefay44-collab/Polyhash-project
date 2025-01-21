@@ -1,6 +1,6 @@
 from src.datas.baloon import Baloon
 from src.datas.board import WeightBoard, WindBoard
-from src.datas.types import Coordinates, FullCoordinates, Wind
+from src.datas.types import Coordinates, Wind
 
 
 class Game:
@@ -40,6 +40,9 @@ class Game:
         return distance_normal <= self.radius**2 or distance_east_west <= self.radius**2
 
     def weight(self, pos: Coordinates, target_list: list[Coordinates] = None) -> int:
+        """
+        Get how many targets will be covered if a baloon is in the chosed position
+        """
         s = 0
         if target_list is None:
             target_list = self.board.targets
@@ -83,6 +86,9 @@ class Game:
         return pos_by_weight
 
     def push_baloons(self):
+        """
+        Move the baloons according to their current position
+        """
         for baloon in self.baloons:
             if baloon.alive and baloon.pos[1] != -1:
                 wind = self.board[baloon.pos]
@@ -102,22 +108,22 @@ class Game:
                 if start is None:
                     start = key
                 end = key
-            elif start is not None: 
+            elif start is not None:
                 cluster_cols.append([start, end])
                 start, end = None, None
 
         if start is not None:
-            if cluster_cols and cluster_cols[0][0] == 0: 
+            if cluster_cols and cluster_cols[0][0] == 0:
                 cluster_cols[0][0] = start
-            else: 
+            else:
                 cluster_cols.append([start, self.board.width - 1])
 
         final_clusters = []
         for key in cluster_cols:
-            ystart,yend=key[0],key[1]
+            ystart, yend = key[0], key[1]
             placement2 = {i: 0 for i in range(self.board.width)}
             for t in self.board.targets:
-                if ystart <= t[0] <= yend :
+                if ystart <= t[0] <= yend:
                     for x in range(self.radius + 1):
                         row = t[1] + x
                         if 0 <= row < self.board.height:

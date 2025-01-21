@@ -1,6 +1,6 @@
 from typing import Literal
 
-
+# Different types standarized
 Wind = tuple[int, int]
 FullCoordinates = tuple[int, int, int]
 Coordinates = tuple[int, int]
