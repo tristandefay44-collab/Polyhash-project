@@ -33,6 +33,9 @@ class Baloon:
         return (self.pos[0], self.pos[2])
 
     def push(self, wind: Wind):
+        """
+        Move the baloon with wind informations
+        """
         if self.pos[0] + wind[0] >= self.grid_size[1] or self.pos[0] + wind[0] < 0:
             self.alive = False
             return
@@ -43,6 +46,9 @@ class Baloon:
         )
 
     def control(self, action: Action):
+        """
+        Change layers
+        """
         if self.pos[1] + action >= self.grid_size[0] or self.pos[1] + action < 0:
             self.alive = False
             self.path.append(action)
@@ -51,6 +57,9 @@ class Baloon:
         self.path.append(action)
 
     def tick(self):
+        """
+        Execute the registred path
+        """
         if self.current_path is not None and len(self.current_path) != 0 and self.alive:
             self.control(self.current_path.pop(0))
         else:

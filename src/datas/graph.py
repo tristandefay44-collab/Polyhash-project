@@ -1,9 +1,13 @@
 from math import inf
 from src.datas.types import Coordinates, FullCoordinates
-from src.datas.board import WeightBoard, WindBoard
+from src.datas.board import WindBoard
 
 
 class WindGraph:
+    """
+    Graph implementation created from Wind datas
+    """
+
     edges: dict[FullCoordinates, set[FullCoordinates]] = dict()
 
     def __init__(self, board: WindBoard, r: bool = True):
@@ -55,6 +59,8 @@ class WindGraph:
                         waiting_room.add(neighbour)
         return False
 
+    # Allows to speed the process of executing dijkstra if
+    # we need the same path multiple times (not likely but it exists)
     dijkstra_know_paths: dict[
         tuple[FullCoordinates, Coordinates], list[FullCoordinates]
     ] = dict()
