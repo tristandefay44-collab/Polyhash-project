@@ -95,42 +95,47 @@ class Game:
                 baloon.push(wind)
 
     def clusters(self):
+        """
+        Find the clusters of targets on the target map's.
+        A clusters of target is several targets which are very close or next to each other.
+        Final goal is to use them to reduce path finding at a specific and interesting area.
+        """
         placement = {i: 0 for i in range(self.board.width)}
         cluster_cols = []
-        for t in self.board.targets:
+        for t in self.board.targets: #find the colomns with target+radius in it
             for y in range(self.radius + 1):
                 col = (t[1] + y) % self.board.width
                 placement[col] += 1
 
         start, end = None, None
-        for key in range(self.board.width):
-            if placement[key] > 0:
-                if start is None:
-                    start = key
-                end = key
+        for col in range(self.board.width): #find the stripes of colomns, vertical stripes of clusters, with targets in it
+            if placement[col] > 0: 
+                if start is None: #starting a new stripe
+                    start = col
+                end = col
             elif start is not None:
                 cluster_cols.append([start, end])
                 start, end = None, None
 
-        if start is not None:
+        if start is not None: #case where the extrem right cluster join the extrem left one
             if cluster_cols and cluster_cols[0][0] == 0:
                 cluster_cols[0][0] = start
             else:
                 cluster_cols.append([start, self.board.width - 1])
 
         final_clusters = []
-        for key in cluster_cols:
-            ystart, yend = key[0], key[1]
+        for cluster in cluster_cols: #find the stripes of rows in the stripes clusters where there is no target+radius
+            ystart, yend = cluster[0], cluster[1]
             placement2 = {i: 0 for i in range(self.board.width)}
             for t in self.board.targets:
-                if ystart <= t[0] <= yend:
+                if ystart <= t[0] <= yend: 
                     for x in range(self.radius + 1):
                         row = t[1] + x
                         if 0 <= row < self.board.height:
                             placement2[row] += 1
 
             xstart, xend = None, None
-        for key in range(self.board.height):
+        for key in range(self.board.height): #reduced the vertical clusters by deleting the empty rows
             if placement2[key] > 0:
                 if xstart is None:
                     xstart = key
