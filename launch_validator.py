@@ -1,3 +1,7 @@
+"""
+Validator entrypoint
+"""
+
 import argparse
 
 from src.parser_ import parse_input_file
@@ -6,6 +10,7 @@ from validator.parser_ import parse_output_file
 
 
 def start():
+    # Parser definition
     parser = argparse.ArgumentParser()
     parser.add_argument("input_file", type=str)
     parser.add_argument("output_file", type=str)
@@ -20,14 +25,18 @@ def start():
     step_by_step = args.step_by_step
     export = args.export
 
+    # Initiating game
     print(f"Reading file {input_file}")
     game = parse_input_file(input_file)
 
     print(
         f"Game created: {game.board.layers}x{game.board.height}x{game.board.width} board"
     )
+
+    # Getting the actions to do
     actions = parse_output_file(output_file)
 
+    # Execute the validator
     score, time = play(game, actions, show_grid, step_by_step)
 
     if export:
