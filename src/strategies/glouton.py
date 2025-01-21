@@ -19,7 +19,7 @@ def get_target_and_path(
 
         for i in range(len(targets)): 
 
-                path = graph.dijkstra(self, current_pos, targets[i])
+                path = graph.dijkstra(current_pos, targets[i])
                 if path is None :
                     pass
                 else :

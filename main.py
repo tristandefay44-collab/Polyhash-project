@@ -7,6 +7,7 @@ from src.strategies.basic_weight import run as basic_weight
 from src.strategies.neighbourg import run as neighbourg
 from src.strategies.glouton import run as glouton
 from src.strategies.neghbourg2 import run as neghbourg2
+from src.strategies.basic_weight_3 import run as bw3
 
 def start():
     parser = argparse.ArgumentParser()
@@ -41,18 +42,15 @@ def start():
             result = basic_weight(game, show_grid)
         case "neighbourg":
             result= neighbourg(game)
-        
         case "glouton":
             result = glouton(game)
-        
         case "neghbourg2":
             result = neghbourg2(game, show_grid)
-
+        case "bw3":
+            result = bw3(game)
         case _:
             result = random(game)
 
-
-    
     make_output_file(output_file, result)
 
 
