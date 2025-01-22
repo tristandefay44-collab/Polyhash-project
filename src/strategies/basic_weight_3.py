@@ -4,6 +4,10 @@ from src.datas.graph import WindGraph
 from src.datas.types import Action, Coordinates, FullCoordinates
 from src.datas.game import Game
 
+"""
+diffence of basic_weight_3 with the 1 and 2 version is the implementation of clusters into the strategie to 
+try to get a result on map d
+"""
 
 def get_max_weigth(
     weight_dict: dict[int, list[FullCoordinates]],
@@ -102,20 +106,20 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
 
     points = 0
 
-    if game.board.height > 30 and game.board.width > 30:
+    if game.board.height > 30 and game.board.width > 30: #case where the map is too big to get a result in a reasonable time
         clusters = game.clusters()
         nstart = {i: [] for i in range(len(clusters))}
         reduced_target = {i: [] for i in range(len(clusters))}
 
-        for i in range(len(clusters)):
+        for i in range(len(clusters)): 
             nstart[i] = new_start(game.start, clusters[i])
-            reduced_target[i] = reduced_target(game.board.targets, clusters[i])
+            reduced_target[i] = reduced_target(game.board.targets, clusters[i]) #separating every targets between the corresponding clusters
             new_game = Game(
                 game.grid,
                 nstart[i][0],
                 reduced_target[i],
                 game.turn_count - len(nstart[i][1], game.radius),
-            )
+            ) #creating a new game and graph for each cluster
             points += run(new_game)
 
         return points
