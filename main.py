@@ -3,6 +3,8 @@ Main entrypoint
 """
 
 import argparse
+from time import time
+import tracemalloc
 from src.output import make_output_file
 from src.parser_ import parse_input_file
 
@@ -50,7 +52,7 @@ def start():
         case "basic_weight":
             result = basic_weight(game, show_grid)
         case "neighbourg":
-            result= neighbourg(game)
+            result = neighbourg(game)
         case "glouton":
             result = glouton(game)
         case "neghbourg2":
@@ -59,9 +61,15 @@ def start():
             result = bw3(game)
         case _:
             result = random(game)
-    
+
     make_output_file(output_file, result)
 
 
 if __name__ == "__main__":
+    tracemalloc.start()
+    start_time = time()
     start()
+    print(
+        f"Memory peak: {tracemalloc.get_traced_memory()[1]}\nTime: {time() - start_time}s"
+    )
+    tracemalloc.stop()
