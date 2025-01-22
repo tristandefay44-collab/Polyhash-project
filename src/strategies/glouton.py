@@ -8,27 +8,24 @@ from src.datas.baloon import Baloon
 
 
 def get_target_and_path(
-    graph: WindGraph,
-    current_pos: tuple[int, int, int], 
-    targets,
-    layers
+    graph: WindGraph, current_pos: tuple[int, int, int], targets, layers
 ):
     def nearest(self, current_pos, targets):
-        d = {i: float('inf') for i in range(len(targets))}
+        d = {i: float("inf") for i in range(len(targets))}
         pa = {i: None for i in range(len(targets))}
 
-        for i in range(len(targets)): 
+        for i in range(len(targets)):
 
-                path = graph.dijkstra(current_pos, targets[i])
-                if path is None :
-                    pass
-                else :
-                    dist = len(path)  
-                    if dist < d[i]:
-                        d[i] = dist
-                        pa[i] = path
-                
-        min_dist = float('inf')
+            path = graph.dijkstra(current_pos, targets[i])
+            if path is None:
+                pass
+            else:
+                dist = len(path)
+                if dist < d[i]:
+                    d[i] = dist
+                    pa[i] = path
+
+        min_dist = float("inf")
         dest, path = None, None
         for i in range(len(targets)):
             if d[i] < min_dist:
@@ -49,7 +46,6 @@ def get_target_and_path(
         i += 1
         target, path = nearest(graph, current_pos, targets)
         path = graph.dijkstra(current_pos, target)
-    print(f"Path selected: {turn_path_to_actions(path)}")
     return target, path
 
 
@@ -75,11 +71,13 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
                             fly = False
                 if fly:
                     if baloon.target == baloon.pos2d:
-                        print("Got to target")
                         baloon.target = None
                     if baloon.target == None:
                         target, path = get_target_and_path(
-                        wind_graph, baloon.pos, game.board.targets, game.board.layers
+                            wind_graph,
+                            baloon.pos,
+                            game.board.targets,
+                            game.board.layers,
                         )
 
                         # Set

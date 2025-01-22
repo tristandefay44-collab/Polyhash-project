@@ -33,8 +33,6 @@ def get_target_and_path(
         if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
-    print(f"Weight selected: {weight} | Point selected: {weight_dict[weight][i]}")
-    print(f"Path selected: {turn_path_to_actions(path)}")
     weight_dict[weight].pop(i)
     return weight, target, path
 
@@ -63,7 +61,6 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
                             fly = False
                 if fly:
                     if baloon.target == baloon.pos2d:
-                        print("Got to target")
                         coords_for_weight[weight_board[baloon.target]].append(
                             baloon.target
                         )
@@ -80,7 +77,6 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
             baloon.tick()
 
         game.push_baloons()
-        print(f"TURN {turn}")
 
         for target in game.board.targets:
             if any(

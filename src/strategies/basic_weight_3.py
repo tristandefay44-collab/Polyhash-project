@@ -30,14 +30,11 @@ def get_target_and_path(
         i += 1
         target = weight_dict[weight][i]
         n_board = game.board.reduce((current_pos[0], current_pos[2]), target)
-        print("target", target)
         graph = WindGraph(n_board, False)
         path = graph.dijkstra(current_pos, target)
         if i == len(weight_dict[weight]) - 1 and (path == None or len(path) == 1):
             weight = get_max_weigth(weight_dict, weight)
             i = 0
-    print(f"Weight selected: {weight} | Point selected: {weight_dict[weight][i]}")
-    print(f"Path selected: {turn_path_to_actions(path)}")
     weight_dict[weight].pop(i)
     return weight, target, path
 
@@ -54,29 +51,32 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
     weight_board = game.weight_board()
 
     def reduced_target(targets, cluster):
-        red_targ=[]
+        red_targ = []
         for i in range(len(targets)):
-            if cluster[0][0]<=targets[i][0]<=cluster[0][1]+1 and cluster[1][0]<=targets[i][1]<=cluster[1][1]+1:
+            if (
+                cluster[0][0] <= targets[i][0] <= cluster[0][1] + 1
+                and cluster[1][0] <= targets[i][1] <= cluster[1][1] + 1
+            ):
                 red_targ.append(targets[i])
         return red_targ
 
     def new_start(game, original_start, clusters):
         def nearest(game, current_pos, targets):
-            d = {i: float('inf') for i in range(len(targets))}
+            d = {i: float("inf") for i in range(len(targets))}
             pa = {i: None for i in range(len(targets))}
 
-            for i in range(len(targets)): 
+            for i in range(len(targets)):
 
                 path = game.graph.dijkstra(current_pos, targets[i])
-                if path is None :
+                if path is None:
                     pass
-                else :
-                    dist = len(path)  
+                else:
+                    dist = len(path)
                     if dist < d[i]:
                         d[i] = dist
                         pa[i] = path
-                        
-            min_dist = float('inf')
+
+            min_dist = float("inf")
             dest, path = None, None
             for i in range(len(targets)):
                 if d[i] < min_dist:
@@ -88,33 +88,38 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
                     raise ValueError("Aucune cible atteignable.")
 
             return dest, path
-            
+
         target_min = None
-        min=1000000000
+        min = 1000000000
         path_min = None
 
-        for i in range(len(clusters[0][0],clusters[0][1])):
+        for i in range(len(clusters[0][0], clusters[0][1])):
             dest, path = nearest(original_start, clusters)
             if len(path) < min:
                 target_min = dest
                 path_min = path
         return target_min, path_min
-    
+
     points = 0
 
-    if game.board.height>30 and game.board.width>30:
+    if game.board.height > 30 and game.board.width > 30:
         clusters = game.clusters()
         nstart = {i: [] for i in range(len(clusters))}
         reduced_target = {i: [] for i in range(len(clusters))}
-        
+
         for i in range(len(clusters)):
             nstart[i] = new_start(game.start, clusters[i])
             reduced_target[i] = reduced_target(game.board.targets, clusters[i])
-            new_game=Game(game.grid, nstart[i][0],reduced_target[i],game.turn_count-len(nstart[i][1],game.radius))
-            points+=run(new_game)
-        
+            new_game = Game(
+                game.grid,
+                nstart[i][0],
+                reduced_target[i],
+                game.turn_count - len(nstart[i][1], game.radius),
+            )
+            points += run(new_game)
+
         return points
-        
+
     for turn in trange(game.turn_count):
         for baloon in game.baloons:
             if baloon.alive:
@@ -125,7 +130,6 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
                             fly = False
                 if fly:
                     if baloon.target == baloon.pos2d:
-                        print("Got to target")
                         coords_for_weight[weight_board[baloon.target]].append(
                             baloon.target
                         )
@@ -142,7 +146,6 @@ def run(game: Game, show_visu: bool = False) -> list[list[Action]]:
             baloon.tick()
 
         game.push_baloons()
-        print(f"TURN {turn}")
 
         for target in game.board.targets:
             if any(
