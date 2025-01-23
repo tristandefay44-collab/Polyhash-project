@@ -2,11 +2,24 @@ Poly# Project
 =======================
 
 # TODO: describe project
+Le projet qui nous a été demandé était dans l'idée plutôt simple, mais bien plus compliqué à réaliser.
+Le but est de simuler un nouveau moyen d'apporter de l'internet aux différentes régions qui en manquent, cela s'effectuant par le biais de ballons aériens.
+
+Seulement, nous n'avons pas le contrôle total de ces ballons dans notre simulation, en effet, une fois lancés, ils seront portés par le vent vers un point de la carte différent... Heureusement pour nous, les vents ne sont pas tous les mêmes sur différentes altitudes, et c'est précisément ce facteur que l'on peut utiliser à notre avantage. Avant que le ballon ne soit emporté par le vent, on peut choisir de lui faire changer d'altitude ou non, soit en le faisant descendre d'un niveau (si bien sûr le ballon n'est pas trop proche du sol) ou en le faisant monter (s'il n'est pas trop haut).
+
+Nous avons donc à disposition une grille nous servant de carte qui indique le point de lancement des ballons et les "targets" ou endroits cibles, sa taille, les différents niveaux d'altitudes accessibles, le nombre de targets, la rayon de portée des ballons, le nombre de ballons, et le nombre de tours de la simulation.
+
+C'est ensuite à nous de jouer avec les cartes qui nous sont données afin de maximiser les points reçus durant une simulation, sachant qu'on obtient un point lorsqu'une target est dans le rayon de portée d'un ballon, et que une target ne donne des points qu'à un seul ballon.
 
 Tasks
 =======================
 
 # TODO: write task repartition
+Notre équipe est composée de quatre membres:
+Simon: 
+Loïc:
+Zoé:
+Tristan:
 
 Project instalation
 ========================
@@ -51,6 +64,7 @@ Strategies
 =======================
 
 # TODO: detail strategies, performance talk (memory and time)
+Nous avons testé différentes stratégies afin de maximiser les points
 
 Project Organisation
 =======================
