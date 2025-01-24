@@ -69,22 +69,21 @@ Remplacer les paramètre de la commande par `-h` (`python main.py -h`) donnera p
 Stratégies
 =======================
 
-# TODO: detail strategies, performance talk (memory and time)
 Nous avons testé différentes stratégies afin de maximiser les points:
 
- La stratégie Basic Weight: 
- On cherche les points les plus stratégiques (soit les points où les ballons marqueront un maximum de points) et on répartit les ballons sur ces différents points.
- Cette stratégie permet de couvrir un maximum de target et donc d'engendrer plein de points.
+### La stratégie Basic Weight: 
+ On cherche les points les plus stratégiques (soit les points où les ballons marqueront un maximum de points) et on répartit les ballons sur ces différents points.\
+ Cette stratégie permet de couvrir un maximum de target et donc d'engendrer plein de points.\
  Malheureusement, les chemins pour atteindre ces points d'intérêt était souvent trop longs et il arrivait parfois que des ballons se chevauchent en se dirigeant vers deux points d'intérêts proches
 
- La stratégie Neighbourg:
- Pour chaque ballons, on reagrde quelle case est accessible au prochain tour, et on se dirige vers celle qui possède le plus grand poids. S'il n'y en a pas, On reste à la même hauteur.
- Cette stratégie est très faible en coût et permet de scorer des points sûrement et simplement.
+ ### La stratégie Neighbourg:
+ Pour chaque ballons, on reagrde quelle case est accessible au prochain tour, et on se dirige vers celle qui possède le plus grand poids. S'il n'y en a pas, On reste à la même hauteur.\
+ Cette stratégie est très faible en coût et permet de scorer des points sûrement et simplement.\
  Malheureusement, il y a de fortes chances que différents ballons se chevauchent, ce qui réduit considérablement les points, et les ballons restent tous dans le même cluster de targets, ce qui peut les empêcher d'atteindre des points à forts intérêts.
 
- La stratégie Glouton:
- Cette stratégie ressemble à la stratégie Neighbourg, mais au lieu de regarder le poids des cibles proches, on regarde leur distance (en terme de chemin).
- Cette stratégie a également un coût tgrès faible et permet d'avoir toujours le chemein le plus court vers un point d'intérêt.
+ ### La stratégie Glouton:
+ Cette stratégie ressemble à la stratégie Neighbourg, mais au lieu de regarder le poids des cibles proches, on regarde leur distance (en terme de chemin).\
+ Cette stratégie a également un coût très faible et permet d'avoir toujours le chemein le plus court vers un point d'intérêt.\
  Malheureusement elle présente les mêmes désavantage, donc des risques de chevauchement et de répétitions.
 
 
@@ -118,7 +117,10 @@ tests/
 Bugs et limitations connues
 =======================
 
-# TODO: write this part
+Une limitation connue de la stratégie **Basic Weight** est sa lenteur sur la grille D, d'après nos estimations, cette stratégie prendrait 15 jours à s'éxécuter en se basant sur le temps d'execution sur les grilles A à C.\
+C'est pour ça que nous avons changer pour la stratégie **Neighbour**, celle ci contient malheureusement un bug que nous n'avons pas pu résoudre dans le temps imparti, les résultats sur toute les grilles sont bien plus rapide et efficace, seulement quand exécuté sur la grille D, la stratégie fait décoller tout les ballons au premier tour et ne fait plus rien.\
+Enfin la stratégie **Glouton** a été réalisé en dernière pour essayer une nouvelle approche et malgrès son explication sur le papier dès qu'elle passe sur des grilles plus grandes que la grille B, elle se retrouve bloqué dans une boucle infinie.
+
 
 L'équipe (mais avec nos mails cette fois)
 =======================
