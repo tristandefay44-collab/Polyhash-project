@@ -1,7 +1,6 @@
-Poly# Project 
+Projet Poly# 
 =======================
 
-# TODO: describe project
 Le projet qui nous a été demandé était dans l'idée plutôt simple, mais bien plus compliqué à réaliser.
 Le but est de simuler un nouveau moyen d'apporter de l'internet aux différentes régions qui en manquent, cela s'effectuant par le biais de ballons aériens.
 
@@ -11,98 +10,104 @@ Nous avons donc à disposition une grille nous servant de carte qui indique le p
 
 C'est ensuite à nous de jouer avec les cartes qui nous sont données afin de maximiser les points reçus durant une simulation, sachant qu'on obtient un point lorsqu'une target est dans le rayon de portée d'un ballon, et que une target ne donne des points qu'à un seul ballon.
 
-Tasks
+Taches
 =======================
 
-# TODO: write task repartition
-Notre équipe est composée de quatre membres:
-Simon: 
-Loïc:
-Zoé:
-Tristan:
+Notre équipe est composée de quatre membres:\
+- Simon: Chef de Projet, Création de la base du projet
+- Loïc: Création de stratégies
+- Zoé: Création de stratégies, Optimisation
+- Tristan: Création de Stratégies
 
-Project instalation
+Instalation du projet
 ========================
 
-How to install the project on your own machine:
+Comment installer le projet sur votre machine:
 
 ```bash
 git clone git@gitlab.univ-nantes.fr:E221209U/polyhash2024.git
 cd polyhash2024
 ```
 
-I'm recommanding to use a `venv`
+Nous recommandons l'utilisation d'un `venv`
 
 ```bash
 python -m venv ./venv/
 source venv/bin/activate
 ```
 
-The file called by the source command should be changed for the file of your current shell environnement\
-Example: `activate.fish` for me because, I use fish-shell
+Le fichier appelé par la commande `source` doit être changé selon votre environnement shell\
+Exemple: `activate.fish` pour moi car j'utilise fish-shell
 
-After that install the dependencies (pytest for automated tests, )
+Après cela, installez les dépendances (pytest pour des tests et tqdm pour estimer le temps d'execution)
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Project Launching
+Comment lancer le projet
 =======================
 
-After that you can launch the project
-
+Après avoir installer, vous pouvez lancer le projet via
 ```bash
-python main.py -h
+python main.py <fichier input> <fichier output>
 ```
 
-with this command you'll get the help for how the file is supposed to be called
+Il est possible de préciser une stratégie spécifique (par défaut, nous avons mis notre "meilleure")
+```bash
+python main.py <fichier input> <fichier output> --method <nom de la method>
+```
 
-same is available for `launch_validator.py`
+Nous avons aussi un arbitre personnel pour permettre de revoir notre ancienne sortie:
 
-Strategies
+```bash
+python launch_validator.py <fichier input> <fichier output>
+```
+
+Remplacer les paramètre de la commande par `-h` (`python main.py -h`) donnera plus d'information sur ce qui est aussi possible de faire
+
+Stratégies
 =======================
 
 # TODO: detail strategies, performance talk (memory and time)
 Nous avons testé différentes stratégies afin de maximiser les points
 
-Project Organisation
+Organisation du projet
 =======================
 
-We used the following tree organization
+Nous avons utilisé la structure suivante
 
 ```
-main.py # Entrypoint
+main.py # Point d'entré principale
 src/
     parser_.py
     sanatize.py
     visualisateur.py
-    # Utility functions that are used to make the program work but not in any strategie
+    # Fonctions utilitaires qui sont utilisé pour faire marcher toute les stratégies
     datas/
-        # All the object that represents the different elements of the project
-        # so the baloons, the board and a graph
+        # Tout les objets qui représentent les différents éléments du projet
+        # soit: les balons, la grille et des graphes
     strategies/
-        # Our different strategies
+        # Nos différentes stratégies
 
-launch_validator.py # Entrypoint for our validator to skip the need 
-                    # to relaunch a strategie or use the online referee if we still have
-                    # the generated file
+launch_validator.py # Point d'entré pour notre arbitre personel
 validator/
-    # All the functions for the validator to work
+    # Fonction servant au bon fonctionnement de notre arbitre
 
 tests/
-    # Automated tests for different part of data representation and the utility functions
+    # Tests unitaires pour les différentes parties de la réprésentation des données
+    # et des fonctions utilitaires
 ```
 
-Bugs and known limitation
+Bugs et limitations connues
 =======================
 
 # TODO: write this part
 
-Team
+L'équipe (mais avec nos mails cette fois)
 =======================
 
 - Loïc Guéguen -loic.gueguen@etu.univ-nantes.fr
-- Simon Renoux - simon.renoux@etu.univ-nantes.fr ADMIN
+- Simon Renoux - simon.renoux@etu.univ-nantes.fr
 - Zoé Goujon - zoe.goujon@etu.univ-nantes.fr
 - Tristan Defay - tristan.defay@etu.univ-nantes.fr
