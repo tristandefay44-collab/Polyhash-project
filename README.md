@@ -90,7 +90,7 @@ Nous avons testé différentes stratégies afin de maximiser les points:
 Organisation du projet
 =======================
 
-Nous avons utilisé la structure suivante
+Nous avons utilisé la structure suivante :
 
 ```
 main.py # Point d'entrée principale
