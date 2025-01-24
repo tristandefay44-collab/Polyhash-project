@@ -21,7 +21,7 @@ def start():
     parser = argparse.ArgumentParser()
     parser.add_argument("input_file", type=str)
     parser.add_argument("output_file", type=str)
-    parser.add_argument("--method", type=str, required=False, default="basic_weight")
+    parser.add_argument("--method", type=str, required=False, default="neghbourg2")
     parser.add_argument("--show_grid", required=False, action="store_true")
     parser.add_argument("--make_excel", required=False, action="store_true")
     args = parser.parse_args()
